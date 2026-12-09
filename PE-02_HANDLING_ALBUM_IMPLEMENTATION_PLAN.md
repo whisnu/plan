@@ -2,9 +2,9 @@
 ## PROGRAMMER AUDITED CORRECTIVE RECONCILIATION — BASELINE-LOCKED & EVIDENCE-BASED
 ### Canonical Implementation Plan, Source Authority, Traceability & Regression Prevention (Task ID: NEXA-PE02-AUDITED-RECONCILIATION-REV6.3)
 
-> **DISPOSISI AA TERBARU — SETELAH KEPUTUSAN PO B-04 §16.21.19 DAN EVALUASI GATE B §16.21.20:**
+> **DISPOSISI AA TERBARU — SETELAH KEPUTUSAN PO MODEL PEMBAYARAN §16.21.21 DAN EVALUASI GATE B §16.21.22:**
 > - **Gate A:** **PASS — PLAN / CONTRACT READINESS ONLY**
-> - **Gate B:** **BLOCKED — B-04 EXTERNAL PAYMENT/REFUND PROVIDER CONFORMANCE EVIDENCE NOT VERIFIED**
+> - **Gate B:** **REQUIRES FINAL BOUNDED RE-EVALUATION — EXTERNAL PAYMENT/REFUND GATEWAY IS OUT OF PE-02 SCOPE; INTERNAL LICENSE DAEMON CONFORMANCE REMAINS POST-AUTHORIZATION WP-01**
 > - **PE-02 Implementation:** **NOT AUTHORIZED**
 > - **Sprint 16 / PE-01:** **CLOSED / FROZEN**
 > - **Sprint 17:** **NOT STARTED**
@@ -29,7 +29,7 @@ Dokumen ini merupakan satu-satunya artefak kanonikal (*Single Canonical Artifact
 | Parameter Tata Kelola | Nilai Resmi | Parameter Tata Kelola | Nilai Resmi |
 |---|---|---|---|
 | **Dokumen ID** | `PE-02-PLAN-REV6-RECONCILED` | **Fase Ekosistem** | Post-Sprint 16 / Pre-Sprint 17 |
-| **Status Gate A** | `PASS — PLAN / CONTRACT READINESS ONLY (§16.21.8)` | **Status Gate B** | `BLOCKED` |
+| **Status Gate A** | `PASS — PLAN / CONTRACT READINESS ONLY (§16.21.8)` | **Status Gate B** | `AA FINAL RE-EVALUATION REQUIRED (§16.21.22)` |
 | **Otorisasi Implementasi** | `NOT AUTHORIZED` | **Sprint 16 Baseline** | 🔒 `CLOSED / FROZEN` |
 | **PE-01 Baseline** | 🔒 `CLOSED / FROZEN` | **Sprint 17 Milestone** | ⏸️ `NOT STARTED` |
 | **Aturan Mutasi Kode** | No source-code change before separate PO authorization | **Aturan Database** | Additive-only PE-02 DDL after separate PO authorization; frozen baselines immutable |
@@ -5209,7 +5209,7 @@ The first PO question in §16.21.16.6—whether B-09 foundation remediation belo
 
 | Work package | Owns | Explicitly does not own | Dependencies / sequencing |
 |---|---|---|---|
-| WP-01 | Commercial bundle checkout, durable per-member operation/receipt, provider reconciliation, partial fulfillment and refund/recovery; mandatory five-capability adapters for automated entitlement/licensing and payment/refund; additive/non-breaking License Daemon conformance | Album identity/member order; native trust remediation | PO-approved B-04 Option A (§16.21.19); external provider conformance evidence before automated enablement; additive PE-02 persistence model |
+| WP-01 | Commercial bundle checkout; current off-gateway manual payment-proof submission and Admin verification; durable per-member payment allocation/status/audit; partial fulfillment; durable refund obligations and manually authorized refund execution/evidence; mandatory five-capability contract for any future automated payment/refund integration and for automated entitlement/licensing; additive/non-breaking License Daemon conformance | Album identity/member order; native trust remediation; payment-gateway integration and automated refund execution in the approved PE-02 scope | PO-approved B-04 Option A (§16.21.19) and PO-confirmed manual payment model (§16.21.21); License Daemon conformance as post-authorization WP-01 work; additive PE-02 persistence model |
 | WP-02 | Exact child .nx hash, immutable artifact identity, durable storage reference and read-back | ZIP wrapper hash semantics; commercial provider outcome | B-05 design contract; WP-05 member/artifact binding |
 | WP-03 | Four-payload benchmark, adversarial/boundary measurements and capacity acceptance | ZIP structural parser rules and filesystem Safe-Open | B-07 benchmark envelope; deployment configuration |
 | WP-04 | Album-specific Membership Authority, ALBUM_MEMBERSHIP_SIGNING, Tier-2 carrier, Album Signer lifecycle, proof adapters and Manifest verifier integration | Native trust-anchor lifecycle, native Creator lineage, generic issuer/revocation foundations owned by WP-07 | Depends on relevant WP-07 acceptance criteria and WP-05 Manifest integration |
@@ -5316,15 +5316,58 @@ WP-01 MUST deliver:
 
 **PO decision status:** B-04 Option A **APPROVED — MANDATORY**; Option B **NOT APPROVED**; internal License Daemon conformance **ASSIGNED TO WP-01**; external payment/refund provider conformance **NOT VERIFIED**; automated use of a non-conforming provider **PROHIBITED / FAIL-CLOSED**.
 
-### 16.21.20 AA — final bounded Gate-B evaluation after PO B-04 decision
+### 16.21.20 AA — final bounded Gate-B evaluation after PO B-04 decision (SUPERSEDED BY §16.21.22)
 
-1. **Gate A:** PASS — PLAN / CONTRACT READINESS ONLY. This decision does not reopen or downgrade Gate A.
-2. **B-04 design and PO decision:** CLOSED. The five-capability provider contract is mandatory across automated PE-02 entitlement/licensing and payment/refund integrations. Option B is rejected as a standard operating model. Internal License Daemon conformance is assigned to WP-01 as additive/non-breaking post-authorization implementation.
-3. **B-04 external provider evidence:** NOT VERIFIED. The current canonical evidence set does not establish that the external payment/refund provider intended for automated use satisfies all five capabilities. The provider has not been evidenced as conforming in the reviewed artifacts. This is a bounded provider-owner/contract evidence gap, not a reason for another general Programmer source investigation.
-4. **B-05:** CLOSED at pre-authorization design-readiness level; exact child-byte hashing, immutable artifact reference, read-back, durability, recovery and orphan acceptance remain mandatory implementation/pre-production controls.
-5. **B-09:** PO scope decision CLOSED; WP-07 is included in PE-02. Native trust foundations remain post-authorization WP-07 work, with all relevant TF-ACs mandatory before dependent Album trust integration is accepted.
-6. **Other planned Album capabilities:** absence of Album-specific code, tables, Studio flows, Player/Verify integration, or WP-07 implementation is not a pre-authorization defect; these are planned post-authorization work packages. Approved additive-only persistence and frozen-baseline boundaries remain unchanged.
-7. **Gate-B result: BLOCKED.** The only presently identified substantive blocker is the missing external payment/refund provider conformance evidence required by B-04. The fail-closed rule is specified, but evidence that the selected automated provider meets the mandatory contract is absent. AA will not declare Gate B PASS based solely on the PO policy decision or plan wording.
-8. **Required next evidence:** obtain from the payment/refund provider owner the exact provider contract/API documentation or signed/authoritative capability confirmation covering each of the five capabilities in §16.21.19.1. If the currently intended provider cannot meet them, select a conforming provider/mechanism and provide its evidence. No source-code search or broad Programmer handoff is required for this item.
-9. **Governance remains:** Sprint 16 / PE-01 **CLOSED / FROZEN**; Sprint 17 **NOT STARTED**; PE-02 Implementation **NOT AUTHORIZED**. Implementation authorization requires a later Gate-B PASS and a separate explicit PO authorization.
+The prior evaluation recorded in this section treated an external automated payment/refund provider as an intended PE-02 dependency and therefore marked its conformance evidence NOT VERIFIED. That assumption is superseded by the explicit PO confirmation in §16.21.21: PE-02 retains manual off-gateway payment with Admin verification and does not introduce a payment gateway or automated refund integration. Accordingly, external payment/refund provider conformance is **NOT APPLICABLE to the approved PE-02 scope**, not an open evidence gap. The historical assessment is retained for traceability; the active Gate-B disposition is §16.21.22.
+
+### 16.21.21 PO DECISION — RETAIN MANUAL OFF-GATEWAY PAYMENT MODEL FOR PE-02
+
+**Decision authority.** Product Owner explicitly confirms **YES**: the current manual off-gateway payment model, in which the customer submits payment proof and an Admin verifies that proof, is to remain the payment model for PE-02. PE-02 will **not** introduce a third-party payment gateway, automated payment settlement, payment webhooks, or automated refund integration within its approved implementation scope.
+
+#### 16.21.21.1 Current and target PE-02 payment flow
+
+1. Payment remains off-gateway and manual.
+2. The customer submits payment proof through the applicable Nexa flow.
+3. An authorized Admin verifies the proof and records the verification decision and supporting audit evidence.
+4. Payment status and its association/allocation to the relevant bundle checkout and member acquisitions must be durably recorded. The immutable checkout manifest remains the source of truth for bundle composition; it is not replaced by mutable payment metadata.
+5. Manual verification must not be represented as provider-origin automated settlement evidence. The system must preserve the actor, decision, time, relevant payment reference/proof, and resulting state in an auditable record.
+
+#### 16.21.21.2 Refund handling within PE-02
+
+1. PE-02 does not implement automated refund integration or automated gateway refund execution.
+2. Mandatory refund obligations remain in force when a member is authoritatively determined to be permanently unfulfillable.
+3. Refund obligation, member/checkout linkage, amount/allocation, authorization, execution status, supporting proof/reference, responsible actor, timestamps, and exception resolution must be durably recorded and auditable.
+4. Refund execution remains a manually authorized operational process. Manual refund handling is not the rejected B-04 Option B provider-reconciliation model: it is the explicitly approved current off-gateway operating model, with no unknown automated provider operation to reconcile.
+5. No refund may be inferred as completed merely because an obligation was created or an Admin initiated the process; completion requires recorded execution evidence and authorized status transition.
+
+#### 16.21.21.3 Relationship to mandatory B-04 Option A
+
+The PO-approved five-capability B-04 contract in §16.21.19 remains mandatory, with the following precise scope:
+
+- **Internal License Daemon automated entitlement/licensing:** all five capabilities remain mandatory. Conformance is a WP-01 additive/non-breaking implementation deliverable after separate PO implementation authorization.
+- **Current manual off-gateway payment and manual refund execution:** the five external-provider capabilities are not applicable because no automated external payment/refund provider is in the approved PE-02 scope. Admin verification and manual refund records must instead satisfy the durable authorization, evidence, state-transition, and audit requirements above.
+- **Any future automated payment/refund integration:** before activation, the selected provider/mechanism must demonstrate all five B-04 capabilities. If any capability is absent or unproven, the integration must remain disabled/fail-closed. This future conditional requirement does not silently add gateway integration to PE-02 or block its current approved manual payment model.
+
+This decision does not approve Option B as a standard provider-reconciliation model and does not waive the mandatory refund obligation or any no-blind-resend rule for automated licensing operations.
+
+#### 16.21.21.4 WP-01 ownership and regression boundary
+
+WP-01 must implement the manual off-gateway payment and refund records/flows described above, including member-level allocation and durable audit evidence, using the approved additive-only PE-02 persistence model. It must not modify frozen Sprint 16 / PE-01 tables, columns, constraints, indexes, triggers, functions, views, records, APIs, or observable behavior. No payment gateway, webhook, automated settlement, or automated refund integration is included in WP-01's approved PE-02 scope.
+
+Internal License Daemon conformance to B-04 Option A remains a separate mandatory WP-01 deliverable. All implementation, DDL, migration, endpoint, configuration, and runtime changes remain prohibited until separate explicit PO implementation authorization.
+
+**PO decision status:** manual off-gateway payment with Admin verification **APPROVED AS PE-02 TARGET**; payment gateway integration **OUT OF SCOPE**; automated refund integration **OUT OF SCOPE**; manual refund obligation/execution evidence **REQUIRED**; future automated payment/refund provider integration **CONDITIONAL ON FULL B-04 OPTION A CONFORMANCE**; internal License Daemon conformance **MANDATORY WP-01 POST-AUTHORIZATION WORK**.
+
+### 16.21.22 AA — final bounded Gate-B re-evaluation after PO payment-model confirmation
+
+1. **Gate A:** PASS — PLAN / CONTRACT READINESS ONLY. This PO decision does not reopen or downgrade Gate A.
+2. **Approved payment model:** the current manual off-gateway payment flow with Admin verification is the approved PE-02 target. No third-party payment gateway, automated settlement, payment webhook, or automated refund integration is in PE-02 scope.
+3. **B-04 external payment/refund provider evidence:** **NOT APPLICABLE TO APPROVED PE-02 SCOPE**, not NOT VERIFIED. The former blocker in §16.21.20 is removed because its assumed automated external provider is not part of the approved target. This is a scope determination based on explicit PO confirmation, not an independent source-code finding by AA.
+4. **B-04 internal License Daemon:** the five-capability Option A contract remains mandatory for automated entitlement/licensing. Its conformance is post-authorization WP-01 implementation and acceptance work, not a pre-authorization requirement that the capability already exist.
+5. **Manual payment/refund controls:** WP-01 must deliver durable payment-proof records, authorized Admin verification, member-level allocation/status, auditable manual refund obligations and execution evidence, and exception resolution. These are implementation contracts; the absence of their future PE-02-specific implementation is not itself a pre-authorization defect.
+6. **B-05:** CLOSED at pre-authorization design-readiness level; exact child-byte hashing, immutable artifact reference, read-back, durability, recovery and orphan acceptance remain mandatory implementation/pre-production controls.
+7. **B-09:** PO scope decision CLOSED; WP-07 is included in PE-02. Native trust foundations remain post-authorization WP-07 work, with all relevant TF-ACs mandatory before dependent Album trust integration is accepted.
+8. **Other planned Album capabilities:** absence of Album-specific code, tables, Studio flows, Player/Verify integration, or WP-07 implementation is not a pre-authorization defect; these are planned post-authorization work packages. Approved additive-only persistence and frozen-baseline boundaries remain unchanged.
+9. **Gate-B result:** the prior B-04 external payment/refund provider blocker is closed as NOT APPLICABLE. AA must now assess only any other genuine pre-authorization Gate-B criteria already defined in the canonical plan. No new blocker may be invented from the absence of a gateway, manual Admin verification, or post-authorization WP-01/WP-07 implementation.
+10. **Governance:** Sprint 16 / PE-01 **CLOSED / FROZEN**; Sprint 17 **NOT STARTED**; PE-02 Implementation **NOT AUTHORIZED**. Even if the bounded Gate-B re-evaluation yields PASS, implementation still requires a separate explicit PO authorization.
 
