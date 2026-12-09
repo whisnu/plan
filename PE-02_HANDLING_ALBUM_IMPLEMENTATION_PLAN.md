@@ -4844,14 +4844,17 @@ PostgreSQL ACID/WAL/backup facilities are enabling primitives, not automatic pro
 
 **Decision status:** PO DECISION RECORDED — OPTION A APPROVED; LIMITED ADDITIVE-ONLY, NON-BREAKING PE-02 DDL AMENDMENT.
 
-#### 16.21.11.5 Current gate and authorization state
+#### 16.21.11.5 Historical gate and authorization state — superseded by §16.21.12
 
+The gate state recorded in this subsection predates the PO's final Option A decision in §16.21.12 and is retained only as historical context. Its references to the Zero-DDL feasibility conflict as an unresolved PO Decision Gate, and to a pending PO selection, are superseded.
+
+Current governance state after §16.21.12:
 - Sprint 16: `CLOSED / FINAL ACCEPTED / FROZEN`.
 - PE-01: `CLOSED / FROZEN`.
 - Sprint 17: `NOT STARTED`.
 - Gate A: `PASS — PLAN / CONTRACT READINESS ONLY`.
-- Gate B: `BLOCKED` by (a) B-04/B-05/NC-06 Zero-DDL feasibility and the PO Decision Gate above, and (b) the bounded native trust/proof compatibility predicates in §16.21.11.4.
-- PE-02 Implementation: `NOT AUTHORIZED`. A future Gate B PASS does not itself authorize implementation; separate explicit PO implementation authorization remains mandatory.
+- Gate B: `BLOCKED` pending AA completion of the technical additive-PostgreSQL design/contracts for B-04/B-05/NC-06 and resolution of the separate bounded native trust/proof compatibility predicates in §16.21.11.4.
+- PE-02 Implementation: `NOT AUTHORIZED`. Gate B PASS will not itself authorize implementation; separate explicit PO implementation authorization remains mandatory.
 - No source code, SDK, schema, migration, DDL/DML, endpoint, configuration, secret, trust-store, or runtime change is authorized by this disposition.
 
-**AA direction:** retain the submitted Programmer evidence as the bounded source-evidence record; do not issue another Programmer handoff now. The next governance action is the PO's explicit selection of Option A or Option B. In parallel, AA may complete only document-level reconciliation that does not alter the approved product or storage constraints. The target remains **PE-02 Implementation AUTHORIZED**.
+**AA direction:** no further Programmer handoff is currently justified. AA must proceed with document-level architecture and contract work under §16.21.12.5, using the approved additive-only PE-02 PostgreSQL path while preserving all §16.8.1 invariants and the frozen Sprint 16/PE-01 baseline. The target remains **PE-02 Implementation AUTHORIZED**.
