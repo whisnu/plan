@@ -6,7 +6,7 @@
 > - **Gate A:** **PASS — PLAN / CONTRACT READINESS ONLY**
 > - **Gate B:** **PASS — BOUNDED PLAN / ARCHITECTURE READINESS; ALL REMAINING WORK IS POST-AUTHORIZATION IMPLEMENTATION OR PRE-DDL EXECUTION CONTROL**
 
-> - **PE-02 Implementation:** **NOT AUTHORIZED**
+> - **PE-02 Implementation:** **AUTHORIZED — EXPLICIT PO DECISION §16.21.23**
 > - **Sprint 16 / PE-01:** **CLOSED / FROZEN**
 > - **Sprint 17:** **NOT STARTED**
 > - **B-04:** **PO OPTION A APPROVED AS MANDATORY.** Five provider capabilities apply to every automated cross-boundary PE-02 operation; non-conforming integrations fail closed. Internal License Daemon conformance is mandatory WP-01 scope.
@@ -5373,3 +5373,39 @@ Internal License Daemon conformance to B-04 Option A remains a separate mandator
 10. **Gate-B result: PASS — BOUNDED PLAN / ARCHITECTURE READINESS.** This means the plan, contracts, ownership, dependencies, and acceptance controls are sufficiently specified to authorize the planned implementation phase. It does not mean the future Album, payment-record, License Daemon, storage, or trust work is already implemented, source-verified, tested, or production-ready.
 11. **Governance:** Gate A remains **PASS — PLAN / CONTRACT READINESS ONLY**; Gate B is **PASS — BOUNDED PLAN / ARCHITECTURE READINESS**. Sprint 16 / PE-01 remain **CLOSED / FROZEN**; Sprint 17 remains **NOT STARTED**; PE-02 Implementation remains **NOT AUTHORIZED** pending the separate explicit PO authorization.
 
+### 16.21.23 PO DECISION — EXPLICIT AUTHORIZATION TO COMMENCE PE-02 IMPLEMENTATION
+
+**Decision authority:** Product Owner.
+
+**Decision:** The Product Owner explicitly declares: **“PE-02 Implementation AUTHORIZED!”**
+
+#### 16.21.23.1 Authorization effect
+
+1. PE-02 implementation is **AUTHORIZED TO COMMENCE** under the canonical plan and the approved architecture baseline.
+2. Programmer may begin the implementation work packages in the prescribed dependency order, starting with applicable prerequisites and WP-01 foundations, and proceeding only when each work package's entry criteria are satisfied.
+3. This authorization is distinct from Gate A and Gate B. Gate A remains **PASS — PLAN / CONTRACT READINESS ONLY**; Gate B remains **PASS — BOUNDED PLAN / ARCHITECTURE READINESS**.
+4. This authorization does not constitute acceptance of any implementation, test result, deployment, or production release. Each work package remains subject to its defined implementation evidence, verification, acceptance criteria, and AA review; PO decisions remain required wherever the plan reserves them.
+
+#### 16.21.23.2 Binding implementation boundaries
+
+1. **Frozen baseline:** Sprint 16 and PE-01 remain **CLOSED / FROZEN**. No modification to their frozen tables, columns, constraints, indexes, triggers, functions, views, records, APIs, or observable behavior is permitted.
+2. **Persistence:** implement only the PO-approved additive-only, non-breaking DDL for PE-02-owned objects using the pe02_ namespace and the approved nine-table logical model in §16.21.13. No destructive or in-place alteration of frozen baseline objects.
+3. **Payment model:** retain manual off-gateway payment with Admin verification. Payment gateway integration, payment webhooks, automated settlement, and automated refund integration are outside the approved PE-02 scope. Manual refund obligations, authorization, execution evidence, and auditability remain required.
+4. **B-04 Option A:** all five capabilities remain mandatory for automated internal License Daemon entitlement/licensing operations. Any future automated external payment/refund integration must satisfy all five before activation; otherwise it remains disabled/fail-closed.
+5. **Work-package sequencing:** respect dependency-first ordering, including WP-07 native trust foundation remediation before dependent Album trust integration. Do not bypass a work-package entry gate or accept downstream functionality before prerequisite evidence is satisfied.
+6. **Product semantics:** preserve all approved PO decisions and architecture contracts, including independent .nx member integrity, Album ZIP as transport wrapper only, immutable checkout/Album revision semantics, per-member fulfillment and verification, and no aggregate Album trust status.
+7. **Scope control:** no unapproved product behavior, schema changes outside the approved PE-02 additive model, payment gateway, or changes to frozen baselines. Stop and seek PO clarification where instructions are ambiguous or a change to an approved PO decision is necessary.
+8. **Evidence and acceptance:** Programmer must provide bounded implementation evidence, tests, migration/rollback evidence, and work-package completion artifacts as specified by the PLAN. AA reviews those artifacts and architecture conformance; Programmer remains the sole party with source-code access.
+
+#### 16.21.23.3 Governance status after authorization
+
+| Governance item | Status |
+|---|---|
+| Sprint 16 | **CLOSED / FINAL ACCEPTED / FROZEN** |
+| PE-01 | **CLOSED / FROZEN** |
+| Gate A | **PASS — PLAN / CONTRACT READINESS ONLY** |
+| Gate B | **PASS — BOUNDED PLAN / ARCHITECTURE READINESS** |
+| PE-02 Implementation | **AUTHORIZED — EXPLICIT PO DECISION** |
+| Sprint 17 | **May commence PE-02 implementation under the canonical work-package sequence** |
+
+**Authorization boundary:** This decision authorizes commencement of PE-02 implementation only. It does not waive work-package entry criteria, implementation acceptance, deployment controls, security review, or separate approval for production release where required.
