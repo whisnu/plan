@@ -2,20 +2,17 @@
 ## PROGRAMMER AUDITED CORRECTIVE RECONCILIATION — BASELINE-LOCKED & EVIDENCE-BASED
 ### Canonical Implementation Plan, Source Authority, Traceability & Regression Prevention (Task ID: NEXA-PE02-AUDITED-RECONCILIATION-REV6.3)
 
-> **DISPOSISI AA TERBARU — SETELAH REVIEW E-01–E-10 DAN KONTRAK ARSITEKTUR §16.21.15:**
+> **DISPOSISI AA TERBARU — SETELAH ASSESSMENT CLOSABILITY §16.21.16:**
 > - **Gate A:** **PASS — PLAN / CONTRACT READINESS ONLY**
-> - **Gate B:** **BLOCKED**
+> - **Gate B:** **BLOCKED — TWO EXPLICIT PRE-AUTHORIZATION RESIDUALS**
 > - **PE-02 Implementation:** **NOT AUTHORIZED**
-> - **Sprint 16:** **CLOSED / FINAL ACCEPTED / FROZEN**
-> - **PE-01:** **CLOSED / FROZEN**
+> - **Sprint 16 / PE-01:** **CLOSED / FROZEN**
 > - **Sprint 17:** **NOT STARTED**
-> - **B-04 / NC-08 / CONF-03:** **LOGICAL CONTRACT SPECIFIED; EXTERNAL PROVIDER CORRELATION / AUTHORITATIVE OUTCOME CAPABILITY NOT VERIFIED.** Option A additive-only PE-02 persistence controls; E-01 closes identifier type/key mapping. No blind resend; unresolved external outcomes enter durable exception reconciliation.
-> - **B-05 / NC-09:** **CHILD BYTE-HASH AND DURABLE ARTIFACT CONTRACT SPECIFIED; EXISTING STORAGE ADAPTER WRITE/READ-BACK AND RECOVERY CAPABILITY NOT VERIFIED.** Wrapper ZIP hash, child .nx hash, and Stage 8a payload hash remain separate domains.
-> - **B-06 / NC-12:** **SAFE-OPEN / TOCTOU DESIGN SPECIFIED; PLATFORM TEST EXECUTION POST-AUTHORIZATION.**
-> - **B-07 / NC-07:** **BENCHMARK PROTOCOL SPECIFIED; NUMERIC RESOURCE LIMITS REMAIN BLOCKED PENDING MEASURED CAPACITY EVIDENCE.**
-> - **B-08 / NC-02:** **SIGNATURE-STRIPPED JCS / SIGNED FIELD SET / ENVELOPE / VERIFIER CONTRACT SPECIFIED; IMPLEMENTATION AND TESTS POST-AUTHORIZATION.**
-> - **B-09 / NC-04 / CONF-01:** **TRUST / PROVENANCE / REVOCATION CONTRACT SPECIFIED UNDER EXISTING PO-APPROVED POLICY; NATIVE FOUNDATION COMPATIBILITY REMAINS NOT VERIFIED / PARTIAL.** Independent trust anchors are required; no new self-asserted trust root. Both Creator and Organization subject classes remain in scope. Unsupported or unverifiable lineage, issuer provenance, offline proof, revocation, or delegation-revocation fails closed.
-> - **NC-14 / CONF-02:** **PO DECISION APPROVED (OPTION B)** — NX Verify does not display aggregate Album trust status; individual member verification remains primary.
+> - **B-04:** **INTERNAL CONTRACT SPECIFIED; EXTERNAL PROVIDER OUTCOME/CORRELATION CAPABILITY UNVERIFIED.** Requires bounded provider capability confirmation or explicit PO-approved operational risk path.
+> - **B-05:** **DESIGN-READY FOR PE-02 IMPLEMENTATION.** Exact child hash, immutable artifact reference, read-back verification and recovery acceptance tests are defined; these are implementation/deployment acceptance controls, not a demand for an existing Album feature.
+> - **B-09:** **NATIVE TRUST FOUNDATION GAP CONFIRMED BY E-06–E-10.** Closing it requires explicit implementation scope for independent trust anchors, Individual Creator lineage, Registry/offline proof, authenticated revocation and delegation-revocation. PO-approved Creator and Organization subject classes remain unchanged.
+> - **NC-06:** **CLOSED at planning-feasibility level**
+> - **NC-14 / CONF-02:** **PO DECISION APPROVED (OPTION B)** — no aggregate Album trust status; individual member verification remains primary.
 
 ---
 
@@ -5061,3 +5058,79 @@ The following logical entities are the minimum bounded model. They may be physic
 3. No additional AA/PO decision is pending at this point. A PO decision will be requested only if a genuine policy relaxation or commercial-risk change is proposed.
 4. Gate A remains **PASS — PLAN / CONTRACT READINESS ONLY**. Gate B remains **BLOCKED** pending the exact residual capability predicates in the table above. Sprint 16 and PE-01 remain **CLOSED / FROZEN**; Sprint 17 remains **NOT STARTED**; PE-02 Implementation remains **NOT AUTHORIZED**.
 5. No source, SDK, API, configuration, runtime, DDL, or migration change is authorized by this section. Implementation remains prohibited until Gate B PASS and separate explicit PO implementation authorization.
+
+
+### 16.21.16 AA — residual closability assessment and Gate-B blocker classification
+
+**Authority.** This section supersedes §16.21.15.4 and earlier forward-looking Gate-B statements to the extent of any conflict. It is an AA planning assessment based on submitted E-01–E-10 evidence and approved architecture contracts, not independent source inspection. Programmer remains the sole source-code investigator. Option A remains controlling; Sprint 16 / PE-01 remain frozen.
+
+#### 16.21.16.1 Decision rule
+
+Gate B evaluates whether implementation can be authorized against a sufficiently specified and bounded plan. It must distinguish:
+- **Design closure:** architecture, invariants, interfaces, failure semantics and acceptance criteria are sufficiently specified.
+- **Pre-authorization external dependency:** an external system/provider capability must be confirmed because Nexa cannot create or safely emulate it unilaterally.
+- **Post-authorization implementation:** new PE-02 functionality intentionally built after authorization.
+- **Pre-production operational acceptance:** deployment, durability, permission and environment checks performed against the implementation candidate before production release.
+
+An Album feature not yet implemented is not, by itself, a Gate-B blocker.
+
+#### 16.21.16.2 B-04 — design complete; provider capability remains a genuine external dependency
+
+1. §16.21.15.1 specifies durable local operation identity, stable provider correlation, authenticated outcome evidence, CONFIRMED_SUCCESS / CONFIRMED_FAILURE / PENDING / UNKNOWN, no blind resend, and no premature refund.
+2. E-03 establishes the Marketplace caller limitation from PSV-02 but explicitly does not establish the server-side License Daemon/provider contract. No server-side endpoint or provider capability may be inferred.
+3. An indefinite unresolved-exception path prevents duplicate side effects but is not equivalent to complete settlement/reconciliation. Nexa cannot reliably reconcile or refund an externally settled operation if the provider cannot identify the exact operation and provide authoritative settlement evidence.
+4. B-04 therefore cannot be closed by PLAN wording alone. It requires one of two paths:
+   - **Preferred provider path:** confirm stable merchant correlation/idempotency, durable operation/receipt reference, authoritative status/receipt retrieval, duplicate semantics and authenticated evidence; or
+   - **Constrained manual-reconciliation path:** PO explicitly accepts that unresolved operations may remain blocked indefinitely until provider-origin evidence is obtained manually. No automatic retry, no assumption of failure, and no refund until the approved refund predicate is objectively proven. This does not waive mandatory refund for a member authoritatively proven permanently unfulfillable.
+5. **Evidence boundary:** no broad Programmer source search is justified. Missing information is a provider/server contract, not a client-side source fact. Any follow-up must be the exact provider API/contract locator or provider-owner confirmation covering the five capabilities above. If unavailable, record NOT AVAILABLE; do not ask Programmer to infer it.
+6. **Disposition:** B-04 remains a genuine Gate-B blocker until provider capability is confirmed or PO explicitly selects the constrained manual-reconciliation risk path. No second Programmer handoff is issued.
+
+#### 16.21.16.3 B-05 — design-ready; capability verification moves to implementation acceptance
+
+1. E-04 establishes that acquired_package_sha256 hashes the complete uploaded delivery wrapper and is not the final child .nx byte hash. It also establishes a standalone Studio .nx forge path, but no Album child producer exists. The latter is planned Album functionality, not a pre-authorization defect.
+2. §16.21.15.2 specifies final child byte domain, immutable artifact_id, member_sha256, byte length, durable storage reference, exact-reference read-back, SHA-256/length verification, crash/orphan semantics, and binding to PE-02-owned records.
+3. Prior bounded PSV-01 identifies Storage Engine behavior and limitations. The design does not require caller-selected object IDs or assume existing idempotent logical-key storage. It binds a returned immutable StorageObjectID/reference and verifies the exact object by read-back. If the current adapter cannot satisfy acceptance criteria, implementation must supply a PE-02-compatible adapter or additive capability without mutating frozen Sprint 16 / PE-01 behavior.
+4. Storage durability, read-back integrity, crash recovery and orphan handling are objectively testable against the implementation candidate. They are mandatory implementation and pre-production acceptance tests; they do not require an Album child producer or PE-02 storage rows to exist before implementation authorization.
+5. **Disposition:** B-05 is CLOSED AS A PRE-AUTHORIZATION DESIGN-READINESS PREDICATE. Implementation and pre-production acceptance criteria remain mandatory and must be traceable in relevant WP/AC. This does not claim storage capability is already implemented or production-proven.
+
+#### 16.21.16.4 B-09 — native foundation gaps require explicit scope treatment
+
+1. E-06: examined Genesis verifiers perform signature/preimage checks but do not establish termination at an independently provisioned trust anchor.
+2. E-07: Organization lineage is characterized in Go; Individual Creator has no dedicated end-to-end coverage in examined scope, and TS/Studio uses static raw keys without equivalent URN/rotation lineage. Organization behavior cannot prove Individual Creator behavior.
+3. E-08: online caller-pinned Registry/Federation evaluation is evidenced; independent issuer provenance and self-contained offline proof are not.
+4. E-09: the revoked-key set is omitted from the signed preimage; verifier and issuer-key authority/distribution are not established.
+5. E-10: generic delegation chain, scope, validity and depth primitives are characterized, but delegation-revocation evaluation is not found in the examined resolver.
+6. These are native trust foundations on which the approved Album trust model depends. They may be implemented as a bounded PE-02 foundation workstream after authorization only if PO approves the scope, ownership, compatibility and regression obligations.
+7. The contract in §16.21.15.3 defines the target behavior; it does not prove native foundations already satisfy it. No further broad source search is justified: E-06–E-10 already characterize the gaps and evidence boundaries.
+8. Required workstream scope, if included in PE-02:
+   - independently provisioned trust-anchor lifecycle and verifier termination;
+   - complete Individual Creator identity/key lineage and end-to-end verification coverage, preserving Organization support;
+   - authenticated Registry/Federated issuer provenance and offline-verifiable proof;
+   - authenticated revocation/status payload, issuer authorization/distribution, verifier and rollback/freshness controls;
+   - delegation-revocation evaluation integrated with approved Dual-Horizon semantics.
+9. Work must preserve frozen Sprint 16 / PE-01 interfaces and behavior unless a separately approved compatibility change explicitly says otherwise. No source mutation is authorized by this assessment.
+10. **Disposition:** B-09 remains a genuine Gate-B blocker until PO selects the scope/ownership path and PLAN contains bounded work packages, dependencies, acceptance criteria and regression boundaries. No additional Programmer handoff is required to establish this scope decision.
+
+#### 16.21.16.5 Consolidated residual disposition
+
+| Residual | Can current AA contract alone close it? | Correct classification | Gate-B disposition |
+|---|---|---|---|
+| B-04 provider outcome/correlation | No | External provider capability / PO risk-path decision | **BLOCKED** |
+| B-05 child artifact/hash/storage | Yes, for design readiness; implementation must pass acceptance tests | Post-authorization implementation and pre-production acceptance | **CLOSED for Gate-B design readiness** |
+| B-09 native trust foundations | No; contracts define target but native foundations are incomplete/unverified | Explicit PO scope/ownership decision, then bounded foundation workstream | **BLOCKED** |
+| E-02 live DB role/version/ownership | Not a source-design blocker | Pre-DDL operational control under Option A | **Deferred to pre-DDL execution gate** |
+| NC-06 Studio boundary | Yes; already evidenced | Album-specific additive implementation | **CLOSED at planning-feasibility level** |
+
+#### 16.21.16.6 AA recommendation and PO decision required
+
+**AA recommendation:**
+1. Keep B-04 on the preferred provider-capability path. Do not accept indefinite unresolved operations as the normal business operating model unless PO explicitly accepts that commercial/operational risk. If the selected provider cannot provide stable correlation and authoritative evidence, select a provider/integration contract that can.
+2. Close B-05 at Gate-B design-readiness level. Retain exact-byte read-back, durability, crash recovery and orphan tests as mandatory implementation/pre-production acceptance criteria.
+3. Include B-09 native trust-foundation remediation in PE-02 as a separately identifiable, dependency-first workstream, rather than pretending current native foundations are already compliant or silently excluding Creator subjects. If this scope is not accepted, PE-02 remains blocked on B-09 until the separate foundation project is completed and verified.
+4. Do not issue another general Programmer handoff. After PO scope decision, any technical evidence request must be a single bounded locator/acceptance predicate. For B-04, request provider contract evidence from the provider owner rather than source exploration by Programmer.
+
+**PO decisions required before Gate B can be reconsidered:**
+- Confirm whether B-09 foundation remediation is included in PE-02 as a distinct workstream, or owned by a separate prerequisite project.
+- Confirm whether B-04 must meet the preferred provider capability contract, or whether the constrained manual-reconciliation risk path in §16.21.16.2 is explicitly accepted.
+
+Until these choices are resolved and the resulting plan is reconciled, Gate A remains PASS — PLAN / CONTRACT READINESS ONLY, Gate B remains BLOCKED, Sprint 16 / PE-01 remain CLOSED / FROZEN, Sprint 17 remains NOT STARTED, and PE-02 Implementation remains NOT AUTHORIZED. No source, SDK, API, runtime, DDL or migration change is authorized.
