@@ -3962,7 +3962,7 @@ Status: transaction/recovery contract SPECIFIED BY AA; existing Zero-DDL durable
 
 #### 16.8.2 B-04 evidence boundary and remaining dependency
 
-The Programmer evidence report has already established the bounded Marketplace/PostgreSQL findings at commit fc08a5c7ac6aa1b0e4bcf64dc2cce066f149e1956. No repeat of that search is requested. The report did not establish the Storage Engine candidate's object persistence/conditional-write guarantees or the external License Daemon/payment-provider operation-status contracts. Any further Programmer evidence request must therefore be restricted to those exact unexamined interfaces and their existing API/source contracts; it must not repeat the already completed Marketplace DDL/acquisition/entitlement search.
+The Programmer evidence report has already established the bounded Marketplace/PostgreSQL findings at commit fc08a5c7ac6aa1b0e4bcf64dc264666f149e1956. No repeat of that search is requested. The report did not establish the Storage Engine candidate's object persistence/conditional-write guarantees or the external License Daemon/payment-provider operation-status contracts. Any further Programmer evidence request must therefore be restricted to those exact unexamined interfaces and their existing API/source contracts; it must not repeat the already completed Marketplace DDL/acquisition/entitlement search.
 
 B-04 is **architecture-contract specified** by §16.8 and this subsection. The remaining source-evidence question is whether the existing Storage Engine satisfies the stated Zero-DDL durable-record requirements. External status/refund integrations must implement the protocol above where existing provider capabilities do not already satisfy it. These are not requests for the missing PE-02 implementation to be completed before authorization. They are bounded feasibility checks for the one non-negotiable Zero-DDL storage constraint and interface compatibility.
 
@@ -4632,7 +4632,7 @@ This section is the controlling AA disposition for the two remaining Gate-B prer
 #### 16.21.10.2 Source baseline and citation rules
 
 1. Use the exact repository, branch, commit SHA, and examined scope stated in the original A1 evidence report. Copy them verbatim. Do not silently substitute current main, a newer commit, local working tree, or another branch.
-2. §16.8.2 and §16.16.2 currently contain different A1 commit SHA strings. Do not choose between them by inference. Copy the SHA from the original A1 report and explicitly flag this PLAN cross-reference discrepancy for AA reconciliation.
+2. The former §16.8.2 / §16.16.2 A1 SHA discrepancy has been reconciled: the original A1 report baseline is `fc08a5c7ac6aa1b0e4bcf64dc264666f149e1956`, matching §16.16.2 and the A1 references throughout this PLAN. §16.8.2 has been corrected to that exact SHA; no source baseline or evidence scope has changed.
 3. Every positive source claim must cite repository, branch, commit SHA, exact path, line range, the smallest relevant source excerpt, and what it establishes. Schema claims require the exact existing DDL/schema and relevant field/type/index/constraint. Call-path claims identify producer → storage/API operation → consumer, with exact source locations for each available link.
 4. Distinguish source-defined behavior from assumptions and operational guarantees. A method/interface declaration, DTO, test name, comment, configuration key, or row-lock alone does not prove durability, atomicity, immutability, retention, backup, issuer authorization, cryptographic verification, or independent trust-anchor termination.
 5. Do not claim runtime behavior, deployed configuration, successful restart recovery, production operation, or test pass unless that exact evidence already exists in A1. No new runtime execution is requested.
@@ -4729,3 +4729,72 @@ If a cell cannot be completed, leave it NOT VERIFIED with a one-sentence reason 
 3. The purpose is to determine whether the architecture is sufficiently feasible to plan and authorize under existing constraints—not to demonstrate that future PE-02 functionality is already implemented.
 4. Gate A remains **PASS — PLAN / CONTRACT READINESS ONLY**. Gate B remains **BLOCKED** until AA determines both pre-authorization feasibility groups adequately resolved. PE-02 implementation remains **NOT AUTHORIZED**; Sprint 16 and PE-01 remain **CLOSED / FROZEN**; Sprint 17 remains **NOT STARTED**.
 
+
+
+### 16.21.11 AA — post-PSV Gate-B disposition and PO Zero-DDL decision gate
+
+This subsection records AA's review of the Programmer's execution of the bounded PSV clarification mandated by §16.21.10. It is the current controlling disposition for Gate B and supersedes any earlier instruction in §§16.21.9–16.21.10 that a further Programmer return is still pending. It does not alter approved product semantics, authorize implementation, or reopen A1.
+
+#### 16.21.11.1 Evidence baseline and scope closure
+
+1. **Reviewed return artifact:** `PE-02_GATE_B_BOUNDED_PLANNING_EVIDENCE_RETURN.md`, latest reviewed blob SHA `819618d1d7d225253745d0ab1078386d4279d792`. Programmer updated the same single evidence-return file as required.
+2. **PSV-01 — Storage Engine candidate:** executed within the bounded `storage/internal/store/storage_engine.go` interface/implementation scope, including the adjacent metadata read/write paths necessary to assess lookup and integrity semantics. AA accepts the inspection as responsive to the authorized question; it is not a repository-wide survey.
+3. **PSV-02 — License Daemon integration:** executed within the bounded Marketplace integration and caller paths specified in the prompt. The inspected Marketplace path does not establish stable external operation identity or an authoritative status/receipt lookup. The License Daemon server-side contract was not established by the permitted locator and remains `NOT VERIFIED — NO BOUNDED LOCATOR`; no claim is made about the entire daemon API surface.
+4. **Scope boundary:** no repeated A1, broad search, full test suite, benchmark, runtime experiment, implementation, DDL, schema, configuration, or deployment change is authorized or reported by this clarification. AA reviews the Programmer-submitted source evidence and its consistency; AA does not independently access Nexa source code.
+5. **No further Programmer handoff is authorized at this point.** The bounded PSV questions have been executed. The remaining disposition is an architecture/governance decision, not a reason to repeat source inspection or search for unbounded alternatives.
+
+#### 16.21.11.2 B-04 / B-05 / NC-06 — Zero-DDL feasibility: disposition BLOCKED
+
+1. **Zero-DDL remains an absolute constraint pending an explicit written PO amendment.** No DDL, migration, new table/column/index, repurposing of existing fields, alteration of the approved storage contract, or silent volatile-cache workaround is authorized. Sprint 16 and PE-01 frozen baselines remain untouched.
+2. **A1 PostgreSQL baseline:** the examined Marketplace schema and producer/consumer paths show the existing acquisition/entitlement model and its one-acquisition/one-entitlement relationship in the examined scope. It does not provide a demonstrated durable checkout-parent/per-member-receipt relation, child `member_sha256` mapping, or stable Album-ID/ordered-member relation under the approved contracts. The wrapper-domain meaning of `acquired_package_sha256` MUST remain unchanged; it MUST NOT be repurposed as a child `.nx` hash.
+3. **PSV-01 Storage Engine result:** the examined candidate does not satisfy the §16.8.1 item 12 acceptance predicates. In particular, the evidence does not establish deterministic logical-key lookup, a caller-stable identity suitable for immutable checkout/member records, create-if-absent or equivalent overwrite protection for the final object, effective concurrency control, authenticated/atomic sidecar metadata integrity, or an operational durability/restart/retention/backup/recovery contract. The reported `O_EXCL` staging behavior and binary hash check do not establish those missing guarantees. The evidence therefore rejects this candidate as a proven Zero-DDL solution; it does not prove that every possible persistent mechanism in the repository is absent.
+4. **PSV-02 external operation protocol:** the examined Marketplace caller does not demonstrate a stable operation identity carried through retries, durable operation correlation, or an authoritative status/receipt query. The server-side License Daemon contract remains unverified at the permitted bounded locator. Therefore the required `CONFIRMED_SUCCESS`, `CONFIRMED_FAILURE`, `PENDING`, and `UNKNOWN` reconciliation protocol cannot be claimed as satisfied by the existing examined integration. A timeout/transport failure cannot be treated as proof that an external side effect did not occur; no blind resend or fabricated terminal failure is permitted.
+5. **AA disposition:** B-04, B-05, and NC-06 remain `BLOCKED — ZERO-DDL FEASIBILITY NOT ESTABLISHED`. The blocker is a concrete incompatibility between the approved persistence invariants and the existing mechanisms evidenced so far, not the absence of Album Handling implementation. AA must not declare universal repository absence or infer an unexamined alternative.
+6. This finding invokes the escalation rule in §16.21.9.A.5. It is a PO Decision Gate. Gate B MUST remain BLOCKED until the PO makes and records an explicit choice below and the chosen path is completed with adequate evidence and contract reconciliation.
+
+#### 16.21.11.3 PO Decision Gate — approved options for resolving the Zero-DDL feasibility conflict
+
+**PO governance ruling received:** Zero-DDL remains mandatory unless and until the PO issues a separate explicit written amendment. No implementation permission is implied by presenting these options. The PO has directed that the conflict be escalated now rather than initiating another open-ended search.
+
+The PO must select one of the following mutually exclusive governance paths:
+
+**Option A — Limited additive-only DDL amendment**
+
+- PO may explicitly amend the Zero-DDL constraint solely for additive, non-breaking PE-02 schema additions/migrations required for the new PE-02 records: Immutable Checkout Manifest, per-member execution/settlement receipts and correlation, child `member_sha256`, and Album identity/ordered-member relation.
+- The amendment must be narrowly scoped, forward-only, and must not alter, migrate, repurpose, or break Sprint 16 / PE-01 frozen tables, fields, records, APIs, or observable behavior.
+- Any such amendment requires an explicit PO decision recorded in the PLAN before schema design or implementation. The precise schema and migration plan remain subject to subsequent architecture review and separate implementation authorization.
+- Option A is **NOT APPROVED** unless and until the PO explicitly selects it in writing. No DDL is currently authorized.
+
+**Option B — Preserve Zero-DDL**
+
+- Zero-DDL remains absolute. The PE-02 work must use a durable storage capability outside the currently evidenced PostgreSQL/Storage Engine paths, or a separately approved expansion of an existing non-PostgreSQL durable store, with explicit contracts and evidence for every §16.8.1 item 12 invariant: deterministic lookup, durable write/read after restart, create-if-absent/equivalent immutability, concurrency control, integrity/authenticity, retention, backup/recovery, and reconciliation access.
+- That storage capability and its operational durability/backup/recovery contract must be established as a bounded prerequisite to, or an explicitly sequenced part of, WP-01 planning/implementation readiness; it must not be presumed available.
+- If the PO instead wishes to simplify any B-04/B-05/NC-06 invariant, that is not an implicit sub-choice: it requires a separate explicit written PO amendment identifying each invariant changed, its product/financial/security consequences, and the revised acceptance criteria. Until then, all currently approved invariants remain binding.
+- Option B is the governing default while no amendment is selected. If no compliant durable mechanism can be established, Gate B remains BLOCKED and the unresolved feasibility conflict returns to the PO; no silent workaround is allowed.
+
+**Decision status:** `PO DECISION REQUIRED — OPTION A OR OPTION B`. The PO's confirmation that Zero-DDL remains binding until explicit amendment is recorded; it is not itself selection of Option A or authorization to relax Zero-DDL. Until a written option selection is recorded, Zero-DDL remains in force and implementation remains unauthorized.
+
+#### 16.21.11.4 B-09 — native-proof compatibility versus future Album capability
+
+1. **Album-specific capabilities are not pre-authorization existence blockers.** The absence of the Album Membership Authority carrier, Album Signer lifecycle, issuance of `ALBUM_MEMBERSHIP_SIGNING` for a particular Album, Album-specific Tier-2 carrier, Album Manifest verifier integration, Album-wide Authority Designation carrier, and Album-specific tests is expected future WP-04/WP-05 implementation work. These capabilities remain mandatory implementation requirements under §§16.16.3–16.16.4B, but Gate B MUST NOT require them to exist in source before PE-02 authorization.
+2. **Native compatibility remains a genuine pre-authorization question.** A1 and the bounded evidence return must establish that the existing native proof representations can be preserved and verified without changing their signed preimages or inventing a trust root. The current evidence remains partial for:
+   - Genesis credential verification terminating at an independently provisioned trust anchor;
+   - Individual Creator subject/key lineage and timestamp-correct key resolution, to the extent required by the approved subject model;
+   - Registry/Federated issuer provenance and an independently anchored offline trust path;
+   - authenticated native signed revocation/status evidence and its issuer/key provenance, distinct from the new Album-specific Dual-Horizon evaluator;
+   - generic native delegation issuer authorization, subject/key binding, validity, revocation, depth, and subdelegation semantics, distinct from issuing the new Album-specific purpose/scope.
+3. **Album-wide rights distinction:** existing member/asset-level ownership evidence must not be overstated as proof of Album-wide authority. The Album-wide rights/Authority Designation mechanism is part of the approved new Album-specific design and must be implemented under WP-04. Its absence today is not a requirement that it already exist before authorization. The native trust/identity foundations and the semantics needed to issue/verify that future authority must nevertheless remain compatible with the approved model.
+4. **AA disposition:** B-09 remains `BLOCKED — NATIVE TRUST / PROOF COMPATIBILITY NOT FULLY ESTABLISHED` only for the specific existing native-proof predicates in item 2. It is not blocked by the nonexistence of the new Album-specific carriers, capability issuance, Manifest integration, or Album-wide designation implementation. No universal absence claim is made from A1 or the bounded PSV.
+5. The six-category Matrix B remains an evidence map, not a demand for six already-implemented Album features. For any predicate that is only a future Album-specific adapter/carrier/evaluator, disposition is `NOT APPLICABLE TO PRE-AUTHORIZATION EXISTENCE` / post-authorization implementation requirement. For an existing native proof predicate whose signed representation, verifier, issuer/key lineage, revocation, or independent anchor cannot be established, retain the exact `NOT VERIFIED` / `NOT FOUND IN EXAMINED SCOPE` status and its bounded reason. No further PSV is requested by this subsection.
+
+#### 16.21.11.5 Current gate and authorization state
+
+- Sprint 16: `CLOSED / FINAL ACCEPTED / FROZEN`.
+- PE-01: `CLOSED / FROZEN`.
+- Sprint 17: `NOT STARTED`.
+- Gate A: `PASS — PLAN / CONTRACT READINESS ONLY`.
+- Gate B: `BLOCKED` by (a) B-04/B-05/NC-06 Zero-DDL feasibility and the PO Decision Gate above, and (b) the bounded native trust/proof compatibility predicates in §16.21.11.4.
+- PE-02 Implementation: `NOT AUTHORIZED`. A future Gate B PASS does not itself authorize implementation; separate explicit PO implementation authorization remains mandatory.
+- No source code, SDK, schema, migration, DDL/DML, endpoint, configuration, secret, trust-store, or runtime change is authorized by this disposition.
+
+**AA direction:** retain the submitted Programmer evidence as the bounded source-evidence record; do not issue another Programmer handoff now. The next governance action is the PO's explicit selection of Option A or Option B. In parallel, AA may complete only document-level reconciliation that does not alter the approved product or storage constraints. The target remains **PE-02 Implementation AUTHORIZED**.
