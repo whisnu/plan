@@ -4,13 +4,13 @@
 
 > **DISPOSISI AA TERBARU — SETELAH ASSESSMENT CLOSABILITY §16.21.16:**
 > - **Gate A:** **PASS — PLAN / CONTRACT READINESS ONLY**
-> - **Gate B:** **BLOCKED — TWO EXPLICIT PRE-AUTHORIZATION RESIDUALS**
+> - **Gate B:** **BLOCKED — B-04 EXTERNAL PROVIDER CAPABILITY REMAINS UNRESOLVED; B-09 SCOPE DECISION APPROVED AND WORKSTREAM INTEGRATION RECORDED IN §16.21.17**
 > - **PE-02 Implementation:** **NOT AUTHORIZED**
 > - **Sprint 16 / PE-01:** **CLOSED / FROZEN**
 > - **Sprint 17:** **NOT STARTED**
 > - **B-04:** **INTERNAL CONTRACT SPECIFIED; EXTERNAL PROVIDER OUTCOME/CORRELATION CAPABILITY UNVERIFIED.** Requires bounded provider capability confirmation or explicit PO-approved operational risk path.
 > - **B-05:** **DESIGN-READY FOR PE-02 IMPLEMENTATION.** Exact child hash, immutable artifact reference, read-back verification and recovery acceptance tests are defined; these are implementation/deployment acceptance controls, not a demand for an existing Album feature.
-> - **B-09:** **NATIVE TRUST FOUNDATION GAP CONFIRMED BY E-06–E-10.** Closing it requires explicit implementation scope for independent trust anchors, Individual Creator lineage, Registry/offline proof, authenticated revocation and delegation-revocation. PO-approved Creator and Organization subject classes remain unchanged.
+> - **B-09:** **PO APPROVED — INCLUDED IN PE-02 AS DISTINCT DEPENDENCY-FIRST WORKSTREAM WP-07.** Native foundation gaps remain implementation work, ordered before Album-specific trust integration; Creator and Organization subject classes remain mandatory.
 > - **NC-06:** **CLOSED at planning-feasibility level**
 > - **NC-14 / CONF-02:** **PO DECISION APPROVED (OPTION B)** — no aggregate Album trust status; individual member verification remains primary.
 
@@ -5134,3 +5134,75 @@ An Album feature not yet implemented is not, by itself, a Gate-B blocker.
 - Confirm whether B-04 must meet the preferred provider capability contract, or whether the constrained manual-reconciliation risk path in §16.21.16.2 is explicitly accepted.
 
 Until these choices are resolved and the resulting plan is reconciled, Gate A remains PASS — PLAN / CONTRACT READINESS ONLY, Gate B remains BLOCKED, Sprint 16 / PE-01 remain CLOSED / FROZEN, Sprint 17 remains NOT STARTED, and PE-02 Implementation remains NOT AUTHORIZED. No source, SDK, API, runtime, DDL or migration change is authorized.
+
+
+### 16.21.17 PO DECISION — B-09 NATIVE TRUST FOUNDATION REMEDIATION INCLUDED IN PE-02
+
+**Decision authority and effect.** Product Owner has explicitly approved that the B-09 native trust-foundation remediation be included in PE-02 as a separately identifiable workstream, rather than owned by a separate prerequisite project. This section records and operationalizes that decision. It supersedes the B-09 scope/ownership question in §16.21.16.6 and any earlier statement that a separate PO scope decision is still pending.
+
+**Scope boundary.** The approval includes the native trust-foundation work listed below. It does not relax any approved trust policy, create a new trust root, exclude either Creator or Organization subjects, certify current implementation, or authorize implementation now. The PO-approved independent trust-anchor requirement, both subject classes, authenticated revocation, Dual-Horizon semantics, delegation constraints, and fail-closed behavior remain unchanged.
+
+#### 16.21.17.1 Workstream identity and placement
+
+| Item | Normative disposition |
+|---|---|
+| Workstream ID | **WP-07 — Native Trust Foundation Remediation (B-09)** |
+| Ownership | PE-02 implementation scope; not a separate prerequisite project |
+| Planning authority | This canonical PLAN; AA maintains architecture and acceptance traceability |
+| Implementation authority | Programmer, only after separate explicit PO implementation authorization |
+| Priority/order | Dependency-first; WP-07 foundation capabilities must be completed and accepted before Album-specific trust integration in WP-04/WP-05 and Album Manifest verifier integration may rely on them |
+| Policy baseline | §16.21.15.3 and all approved PO trust decisions; no policy relaxation |
+| Evidence baseline | E-06 through E-10 as assessed in §16.21.14 and §16.21.16.4 |
+| Regression boundary | Sprint 16 / PE-01 remain CLOSED / FROZEN; no mutation of their tables, schema, interfaces, APIs, runtime behavior, or records |
+| Database boundary | Any required persistence is PE-02-owned and additive-only under approved Option A, after separate implementation authorization and applicable pre-DDL controls; no alteration of frozen baseline objects |
+| Current authorization | **NOT AUTHORIZED**; this workstream is planned work only |
+
+WP-07 is a native-foundation workstream, not Album feature implementation. It addresses the existing trust primitives and proof-verification capabilities that Album-specific work must consume. Album-specific `ALBUM_MEMBERSHIP_SIGNING`, per-Album authority binding to `album_id`, Album evidence-carrier construction, and Album Manifest verifier wiring remain in their existing Album-specific work packages; WP-07 must not absorb or duplicate them.
+
+#### 16.21.17.2 Work packages, deliverables, and acceptance criteria
+
+| Sub-work package | Bounded scope and deliverable | Acceptance criteria (all mandatory) |
+|---|---|---|
+| **WP-07.1 — Independent Trust Anchor Lifecycle and Termination** | Define and implement authenticated provisioning, storage/reference, rotation/replacement, revocation, and verifier termination to independently provisioned Nexa trust anchors. Identify the authoritative trust configuration and the trust-anchor identity used by each verification path. | **TF-AC-01:** A proof cannot establish trust solely from a key/certificate supplied by the object, Manifest, signer, or caller. **TF-AC-02:** Valid signatures and chains terminate at an independently provisioned, authenticated anchor. **TF-AC-03:** Missing, untrusted, malformed, expired, revoked, or unverifiable anchor/chain state fails closed and is distinguishable from a valid result. **TF-AC-04:** Anchor lifecycle and verifier behavior are covered by positive, negative, rotation, rollback, and recovery tests. |
+| **WP-07.2 — Individual Creator Identity and Key Lineage** | Complete native Individual Creator identity/key lineage, active-key resolution, validity and revocation handling, and end-to-end verification coverage while preserving Organization subject support. | **TF-AC-05:** An Individual Creator proof validates its own identity and key lineage to an independent trust anchor; Organization evidence cannot substitute for it. **TF-AC-06:** Active-key resolution, key rotation, validity horizons, and revocation are evaluated consistently with the approved trust policy. **TF-AC-07:** Positive and negative end-to-end tests cover Individual Creator independently; existing Organization tests remain passing. |
+| **WP-07.3 — Registry/Federated Issuer Provenance and Offline Proof** | Establish authenticated issuer identity/key provenance and a self-contained offline-verifiable evidence carrier for Registry/Federated statements, with validation against the local independently provisioned trust store. | **TF-AC-08:** Evidence includes the signed statement, issuer identity/key reference, required certificate/delegation chain, validity interval, policy/context binding, and sufficient anchor reference. **TF-AC-09:** Offline verification succeeds without trusting a caller-pinned key or unsigned online status label. **TF-AC-10:** Wrong issuer, altered statement, missing chain, wrong context/scope, invalid validity, or untrusted anchor fails closed. |
+| **WP-07.4 — Authenticated Revocation/Status Publication and Verification** | Define the authenticated revocation/status payload and issuer authorization/distribution path; implement signature verification, monotonic sequence/version and rollback protection, freshness, and Dual-Horizon evaluation. | **TF-AC-11:** Signed status covers the complete revoked/status set or an authenticated digest/root, issuer identity/key, sequence/version, issue time, effective time, and validity/freshness interval. **TF-AC-12:** Verifier authenticates issuer authorization and signature, rejects rollback, and evaluates freshness and time semantics. **TF-AC-13:** `revoked_at` remains the internal effective/revocation time and `recorded_at` remains the externally recorded/observed time. **TF-AC-14:** Missing, stale, unsigned, incomplete, contradictory, unauthorized, or unverifiable status yields UNKNOWN and fail-closed handling, never implicit NOT_REVOKED. |
+| **WP-07.5 — Delegation Revocation and Cross-Path Integration** | Integrate authenticated delegation-revocation evaluation into existing JCS/Ed25519 delegation-chain verification, preserving root anchoring, subject/key binding, validity, scope-subsetting, and one-level subdelegation constraints already approved for PE-02. | **TF-AC-15:** Delegation is accepted only after the full chain and all existing constraints validate to the independent anchor. **TF-AC-16:** Delegation revocation is evaluated from authenticated status under WP-07.4 and the approved Dual-Horizon rules. **TF-AC-17:** Revoked, expired, out-of-scope, over-depth, incorrectly bound, or unverifiable delegation fails closed. **TF-AC-18:** Regression tests prove both Creator and Organization paths use the same required trust-policy standard without conflating their identities. |
+
+The TF-AC identifiers are supplemental acceptance criteria for WP-07. They do not silently renumber or alter the existing AC-01 through AC-34 register or its historical aggregate. AA must map each TF-AC to implementation tests and evidence during the next plan traceability reconciliation before Gate B is reconsidered.
+
+#### 16.21.17.3 Dependencies and execution order
+
+1. **WP-07.1 is foundational** and precedes acceptance of WP-07.2, WP-07.3, WP-07.4, and WP-07.5 because each must terminate at independently provisioned trust.
+2. WP-07.2 and WP-07.3 may proceed in parallel after WP-07.1's anchor/verifier contract is implemented and testable.
+3. WP-07.4 may proceed after WP-07.1 establishes issuer/anchor verification; WP-07.5 depends on WP-07.1 and WP-07.4.
+4. **Album-specific WP-04/WP-05 trust integration and Album Manifest verifier wiring depend on the relevant WP-07 acceptance criteria passing.** Album-specific signer capability and `album_id` binding remain additive work in those existing work packages.
+5. WP-07 must preserve the existing Organization identity behavior and must not treat the partial Individual Creator path as equivalent or complete.
+6. No WP-07 item authorizes broad source exploration before implementation authorization. Programmer performs only bounded implementation work and the tests/evidence explicitly mapped to these acceptance criteria after authorization.
+
+#### 16.21.17.4 Regression and compatibility boundaries
+
+- Sprint 16 and PE-01 remain immutable. No edits to their frozen schema/tables, APIs, interfaces, records, or externally observable behavior are permitted under this workstream.
+- PE-02 persistence, if required, must use separate PE-02-owned objects under approved additive-only Option A. No migration or DDL execution is authorized by this plan update.
+- Existing Creator and Organization identity semantics must not be collapsed into one subject class. Organization lineage cannot stand in for Individual Creator lineage.
+- Existing JCS/Ed25519 delegation primitives may be reused only where their actual behavior satisfies the acceptance criteria; reuse does not waive anchor, revocation, issuer, or provenance requirements.
+- No caller-pinned key, embedded self-asserted root, unsigned `RevokedKeys`, caller-supplied `ONLINE_FRESH` label, or absence of a revocation record may be treated as proof of trust or non-revocation.
+- No aggregate Album trust status is introduced. Album member verification remains per-member under CONF-02 Option B.
+- WP-07 acceptance does not authorize Album playback, publication, purchase, or verification behavior beyond the separately approved Album contracts.
+
+#### 16.21.17.5 Updated B-09 and Gate-B disposition
+
+| Predicate | Updated disposition |
+|---|---|
+| PO scope/ownership decision for B-09 | **CLOSED — PO APPROVED WP-07 inside PE-02** |
+| B-09 architecture contract | **SPECIFIED** in §16.21.15.3; unchanged |
+| B-09 native foundation implementation | **NOT YET IMPLEMENTED — PLANNED IN WP-07** |
+| WP-07 implementation acceptance | **POST-AUTHORIZATION; all TF-AC criteria mandatory before dependent Album trust integration is accepted** |
+| B-09 as a separate pre-authorization project dependency | **REMOVED**; it is no longer a separate project that must finish before PE-02 can be authorized |
+| Gate-B effect | B-09 scope decision is no longer an outstanding PO decision. Gate B still requires AA to verify WP-07 traceability and bounded plan integration; B-04 remains the separate unresolved provider dependency/PO risk-path decision described in §16.21.16.2. |
+
+**Updated governance status:** Gate A remains **PASS — PLAN / CONTRACT READINESS ONLY**. Gate B remains **BLOCKED**, pending the remaining B-04 provider capability/risk-path resolution and AA's final bounded Gate-B review of the reconciled plan. Sprint 16 / PE-01 remain **CLOSED / FROZEN**; Sprint 17 remains **NOT STARTED**; PE-02 Implementation remains **NOT AUTHORIZED**. No source, SDK, API, runtime, DDL, or migration change is authorized.
+
+#### 16.21.17.6 Supersession of the prior PO question
+
+The first PO question in §16.21.16.6—whether B-09 foundation remediation belongs inside PE-02 or in a separate prerequisite project—is **RESOLVED** by the approval recorded here. The second question concerning B-04 remains open and must be handled separately: whether the selected provider must satisfy the preferred provider capability contract, or whether PO explicitly accepts the constrained manual-reconciliation risk path. This B-09 approval must not be interpreted as answering or waiving the B-04 decision.
