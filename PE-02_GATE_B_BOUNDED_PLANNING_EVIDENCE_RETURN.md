@@ -1,6 +1,6 @@
 # NEXA PE-02 — GATE B BOUNDED PLANNING EVIDENCE RETURN
 ## Programmer Evidence Return for Architecture-Feasibility & Prerequisite Disposition
-### Bounded PSV Clarification Update — PSV-01 & PSV-02 (Ref: PLAN §§16.8.1–16.8.2, 16.21.9, 16.21.10.5–16.21.10.7)
+### AA Targeted Residual Clarification Update — E-01–E-10 (Ref: PLAN §§16.8.1–16.8.2, 16.21.9–16.21.10, 16.21.12–16.21.13)
 
 ---
 
@@ -10,17 +10,17 @@
 - **Delivery Path (Local Staging):** `evidence/postsprint16-presprint17/PE-02_GATE_B_BOUNDED_PLANNING_EVIDENCE_RETURN.md`
 - **Author / Submitting Role:** Lead Programmer (Nexa Core Engineering)
 - **Target Recipient:** Architecture Authority (AA) / Product Owner (PO)
-- **Date & Session Timestamp:** 2026-12-09T09:53:45+07:00
-- **Governing Specification:** `evidence/postsprint16-presprint17/PE-02_HANDLING_ALBUM_IMPLEMENTATION_PLAN.md` (§§16.8.1–16.8.2, 16.21.9, 16.21.10.5–16.21.10.7)
-- **Phase Declaration:** **`PLANNING ONLY — READ-ONLY SOURCE VERIFICATION`**.
+- **Date & Session Timestamp:** 2026-12-09T10:26:43+07:00
+- **Governing Specification:** `whisnu/plan:main/PE-02_HANDLING_ALBUM_IMPLEMENTATION_PLAN.md` (PLAN blob `9799e79660b58ecfbc45634dfa03616eb7ddd037`; PO Option A §16.21.12; AA persistence/residual predicates §16.21.13 & §16.21.13.8; prior §§16.8.1–16.8.2, 16.21.9–16.21.10)
+- **Phase Declaration:** **`PLANNING ONLY — SOURCE-EVIDENCE CLARIFICATION; NO IMPLEMENTATION`**.
 - **Mandatory Governance Attestation:**
-  - This document provides the updated Gate-B bounded planning evidence return incorporating strictly bounded source-level clarifications **PSV-01 (Storage Engine)** and **PSV-02 (License Daemon operation status)** to assess compatibility with the approved PE-02 architecture under Zero-DDL constraints.
+  - This document preserves prior A1 and PSV-01/PSV-02 evidence returns verbatim as historical evidence and appends subsection **AA Targeted Residual Clarification (E-01–E-10)** covering B-04, B-05, NC-06, migration/ownership boundaries under PO Option A (§16.21.12), and existing native-proof foundations (B-09).
   - **No implementation work has been performed.**
-  - **Zero Source Code Mutation:** No application, SDK, viewer, or tool source code has been created, modified, or deleted.
+  - **Zero Source Code Mutation:** No application, SDK, viewer, `jniLibs/libnexa.so`, shared Player component, or tool source code has been created, modified, or deleted.
   - **Zero Database Migration / DDL:** No SQL schema, migration, table, column, index, constraint, or DML was executed.
   - **Zero Root Pollution:** The repository root `/opt/antigravity/projects/nexa/` remains 100% clean (Rule D honored).
-  - **Baseline Protection:** Sprint 16 and PE-01 remain strictly 🔒 `CLOSED / FROZEN`.
-  - **Implementation Status:** PE-02 implementation remains strictly 🔒 `NOT AUTHORIZED`.
+  - **Baseline Protection:** Sprint 16 and PE-01 remain strictly 🔒 `CLOSED / FROZEN`; Sprint 17 remains `NOT STARTED`.
+  - **Gate & Authorization Status:** Gate A remains `PASS — PLAN / CONTRACT READINESS ONLY`; Gate B remains `BLOCKED` pending AA reassessment; PE-02 implementation remains strictly 🔒 `NOT AUTHORIZED`.
 
 ---
 
@@ -140,6 +140,177 @@ In strict accordance with PLAN §§16.8.1–16.8.2, 16.21.10.5, and the Bounded 
 
 ---
 
+### AA Targeted Residual Clarification (E-01–E-10)
+
+*Context:* Executed under AA Targeted Gate B Residual Evidence Handoff (PLAN blob `9799e79660b58ecfbc45634dfa03616eb7ddd037`, PO Option A §16.21.12, AA §16.21.13 / §16.21.13.8). All inspections remain strictly read-only on `whisnu/nexa`, branch `main`, commit `fc08a5c7ac6aa1b0e4bcf64dc264666f149e1956`. Prior A1, PSV-01, and PSV-02 findings above are preserved untouched as historical evidence; each item below explicitly distinguishes newly inspected bounded lines from reused prior evidence.
+
+#### Summary Matrix (E-01–E-10)
+
+| Item | Area | Status | Acceptance Predicate | New Inspection Performed? |
+|---|---|---|---|---|
+| **E-01** | B-04 PostgreSQL ID types & candidate keys | **`VERIFIED`** | **MET** | Yes (bounded read of cited `marketplace/db/schema.postgres.sql:L1-L178`) |
+| **E-02** | B-04 Migration & schema-ownership boundary | **`PARTIAL`** | **PARTIALLY MET** (startup DDL verified; runner/PG min version/live owner `NOT VERIFIED — NO BOUNDED LOCATOR`) | Yes (bounded read of cited `marketplace/db/store.js:L1-L66`, `schema.postgres.sql`, `migrations/003_registry_identity.sql:L1-L9`) |
+| **E-03** | B-04 License Daemon authoritative outcome | **`NOT VERIFIED — NO BOUNDED LOCATOR`** | **OPEN** (server-side contract unlocated; client side confirmed from PSV-02) | **No** (reuses PSV-02; no bounded server locator exists) |
+| **E-04** | B-05 Final child `.nx` producer & storage ref | **`PARTIAL`** | **OPEN FOR CHILD PRODUCER/STORAGE REF** (wrapper hash verified; Album child producer/storage ref `NOT VERIFIED — NO BOUNDED LOCATOR IN A1`) | Yes (bounded read of E-04 cited `marketplace/server.js` wrapper lines & E-05 cited `studio-desktop/main.js`) |
+| **E-05** | NC-06 NX Studio save/reload/publish boundary | **`VERIFIED`** | **MET** | Yes (bounded read of cited `studio-desktop/main.js:L682-L870, L1097-L1240` + directly adjacent lines in same file) |
+| **E-06** | B-09 Genesis trust-anchor termination | **`PARTIAL`** | **OPEN** (preimage & verifier verified; independent trust anchor not established) | Yes (bounded read of E-06 cited `sdk.ts:L205-L260` & `ownership.ts:L20-L35`; Go findings reused from A1 `A-SUP-01/02`) |
+| **E-07** | B-09 Individual & Organization lineage | **`PARTIAL`** | **CHARACTERIZED; INDIVIDUAL GAPS EXPLICIT** | Yes (bounded read of E-07 cited `identity.go:L26-L59`, `subject.go:L13-L56`, `ownership.ts:L13-L35`; `lineage.go`/`active_key.go`/`verifier.go` reused from A1 `B-SUP-01/02`) |
+| **E-08** | B-09 Registry/Federated provenance & offline trust | **`PARTIAL`** | **OPEN** (online key-pinned path evidenced; independent offline proof/anchor not established) | Yes (bounded read of cited `sdk.ts:L205-L230`, `registry.ts:L1-L120`, `migrations/003_registry_identity.sql:L1-L9`; Go findings reused from A1 `D-SUP-01..03`) |
+| **E-09** | B-09 Native signed revocation/status evidence | **`PARTIAL`** | **OPEN** (`RevokedKeys` omitted from preimage; verifier `NOT FOUND`; key authority `NOT VERIFIED`) | **No** (reuses A1 `E-SUP-01..03` + `migrations/003_registry_identity.sql:L1-L9` citation correction from E-08) |
+| **E-10** | B-09 Generic native delegation semantics | **`PARTIAL`** | **PARTIALLY MET** (JCS, root chain, validity, scope subsetting, depth/subdelegation `VERIFIED`; delegation revocation `NOT FOUND IN EXAMINED SCOPE`) | Yes (**uses the 1 permitted adjacent B-09 clarification**: `internal/engine/identity/delegation.go:L116-L235`, plus already-cited `L1-L115`, `identity.go:L124-L144`, `ownership.go:L1-L110`, `verifier.go:L175-L230`) |
+
+---
+
+#### E-01 — B-04: PostgreSQL Identifier Types and Candidate Keys
+- **Status:** **`VERIFIED`**
+- **Repository / Commit / Path / Line Range Actually Inspected:** `whisnu/nexa`, branch `main`, commit `fc08a5c7ac6aa1b0e4bcf64dc264666f149e1956`, `marketplace/db/schema.postgres.sql:L38-L135, L161-L162` (bounded inspection of previously cited schema locator).
+- **Factual Observation:**
+  1. `payment_orders` (`L77-L85, L117, L162`):
+     - Physical PK column is **`order_id VARCHAR(128) PRIMARY KEY`** (`L78`; `NOT NULL`, `UNIQUE` by PK). *(Physical column name is `order_id`, corresponding to logical `payment_order_id` in §16.21.13.)*
+     - Foreign key: `acquisition_id VARCHAR(128) NOT NULL REFERENCES acquisitions(acquisition_id)` (`L79`), non-unique index `idx_payment_orders_acq` (`L117`). Declared schema cardinality: `acquisitions (1) : (N) payment_orders`.
+  2. `acquisitions` (`L63-L75, L116, L128-L129`):
+     - Physical PK column is **`acquisition_id VARCHAR(128) PRIMARY KEY`** (`L64`; `NOT NULL`, `UNIQUE` by PK).
+     - Foreign key: `asset_id VARCHAR(128) NOT NULL REFERENCES catalog_snapshots(asset_id)` (`L65`; `catalog_snapshots.asset_id` is `VARCHAR(128) PRIMARY KEY` at `L39`).
+     - Other reference columns: `buyer_id VARCHAR(128) NOT NULL` (`L66`, indexed at `L116`, no declared FK to `buyer_users`), `acquired_storage_object_id VARCHAR(128)` (`L71, L128`), `acquired_package_sha256 VARCHAR(64)` (`L72, L129`).
+  3. `entitlements` (`L107-L114, L131-L134`):
+     - Physical PK column is **`entitlement_id VARCHAR(128) PRIMARY KEY`** (`L108`; `NOT NULL`, `UNIQUE` by PK).
+     - Candidate key #1: **`acquisition_id VARCHAR(128) NOT NULL UNIQUE REFERENCES acquisitions(acquisition_id)`** (`L109`), enforcing strict `1:1` schema cardinality with `acquisitions`.
+     - Candidate key #2: **`license_key VARCHAR(255) NOT NULL UNIQUE`** (`L110`).
+     - Other columns: `acquired_storage_object_id VARCHAR(128)` (`L111, L131`), `acquired_package_sha256 VARCHAR(64)` (`L112, L132`), `asset_id VARCHAR(128)` (`L133`, nullable, no FK), `buyer_id VARCHAR(128)` (`L134`, nullable, no FK).
+- **Interpretation (Separated from Observation):**
+  - All three target identifier domains (`payment_orders.order_id`, `acquisitions.acquisition_id`, `entitlements.entitlement_id`) are exact `VARCHAR(128)` primary keys. Additive PE-02-owned columns typed `VARCHAR(128)` (or `TEXT`) can preserve every identifier value verbatim without cast, truncation, normalization, semantic substitution, or modification of frozen tables. PE-02 reference columns must map logical `payment_order_id` to physical `payment_orders.order_id` and respect the 1:1 `UNIQUE` constraint on `entitlements.acquisition_id`.
+- **Acceptance Predicate:** **MET** — All three identifier domains, candidate keys, and declared relationships are source-evidenced, and PE-02 reference-only mapping preserves exact values without modifying frozen tables.
+- **Inspection Note:** Bounded direct read performed on cited `marketplace/db/schema.postgres.sql:L1-L178`.
+
+#### E-02 — B-04: Migration and Schema-Ownership Boundary
+- **Status:** **`PARTIAL`**
+- **Repository / Commit / Path / Line Range Actually Inspected:** `whisnu/nexa`, branch `main`, commit `fc08a5c7ac6aa1b0e4bcf64dc264666f149e1956`, `marketplace/db/store.js:L1-L66` (already cited in Evidence Index #2), `marketplace/db/schema.postgres.sql:L1-L178` (already cited), `migrations/003_registry_identity.sql:L1-L9` (already cited in Matrix B #4/#5). No search for alternative migration frameworks and no live deployment/database inspection performed.
+- **Factual Observation:**
+  - **Marketplace schema initialization (`marketplace/db/store.js:L6, L57-L65`):** `initDB()` creates a `pg.Pool` (`L3, L54`) from `process.env.DB_CONN_STRING` (`L14`), reads `marketplace/db/schema.postgres.sql` (`L6, L59`), and executes the full file on startup (`await client.query(schemaSql)` at `L60`). All statements in `schema.postgres.sql` are idempotent (`CREATE TABLE IF NOT EXISTS`, `CREATE [UNIQUE] INDEX IF NOT EXISTS`, `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`, `INSERT ... ON CONFLICT DO NOTHING`). No version-tracking table (e.g., `schema_migrations`) is defined or queried in `store.js:L1-L66` or `schema.postgres.sql`.
+  - **Numbered SQL migration files (`migrations/003_registry_identity.sql:L1-L9`; `schema.postgres.sql:L33`):** `003_registry_identity.sql` is a plain idempotent SQL file (`CREATE TABLE IF NOT EXISTS registry_identity_settings ...`), and `schema.postgres.sql:L33` defines `migration_008_created_principals`; however, **no migration runner / version-tracking framework locator** is identified in A1, the evidence return, or PLAN (`NOT VERIFIED — NO BOUNDED LOCATOR`).
+  - **Declared PostgreSQL compatibility:** `store.js:L3` imports Node `pg`; `schema.postgres.sql` uses PostgreSQL `TIMESTAMPTZ`, `JSONB`, `IF NOT EXISTS`, and `ON CONFLICT DO NOTHING`. No explicit minimum PostgreSQL server version declaration exists in the bounded locators (`NOT VERIFIED — NO BOUNDED LOCATOR`; live server version intentionally not queried per handoff).
+  - **Schema owner / role / permissions:** Neither `schema.postgres.sql` nor `migrations/003_registry_identity.sql` contains `SET ROLE`, `ALTER ... OWNER TO`, `GRANT`, `REVOKE`, or explicit schema prefixes (objects are created in the connecting `DB_CONN_STRING` role's default `search_path`). Runtime role ownership and `CREATE` permissions have no bounded locator (`NOT VERIFIED — NO BOUNDED LOCATOR`).
+- **Interpretation (Separated from Observation):**
+  - Because Marketplace applies idempotent DDL on startup and existing tables remain untouched, a forward-only additive PE-02 migration (creating only new PE-02-owned tables/indexes via `CREATE TABLE IF NOT EXISTS` / `CREATE INDEX IF NOT EXISTS` in a separate PE-02 additive SQL file without modifying frozen tables or prior migrations) can be planned cleanly. However, migration runner tooling/ordering outside `store.js`, minimum declared PostgreSQL version, and live DB role/ownership permissions remain unverified without bounded locators.
+- **Acceptance Predicate:** **PARTIALLY MET / OPEN SUB-ITEMS** — Marketplace startup idempotent DDL boundary is evidenced; migration runner/version tracker, minimum PG version declaration, and DB role/owner permissions remain **`NOT VERIFIED — NO BOUNDED LOCATOR`**.
+- **Inspection Note:** Bounded read limited to already-cited `marketplace/db/store.js:L1-L66`, `marketplace/db/schema.postgres.sql:L1-L178`, and `migrations/003_registry_identity.sql:L1-L9`. No migration-framework search or live DB inspection performed.
+
+#### E-03 — B-04: License Daemon / Provider Authoritative Outcome
+- **Status:** **`NOT VERIFIED — NO BOUNDED LOCATOR`** *(for License Daemon server-side contract; Marketplace caller confirmed `NOT FOUND IN EXAMINED SCOPE` from prior PSV-02)*
+- **Repository / Commit / Path / Line Range Actually Inspected:** **No new source inspection performed.** Reuses prior PSV-02 findings on `whisnu/nexa`, branch `main`, commit `fc08a5c7ac6aa1b0e4bcf64dc264666f149e1956`, `marketplace/server.js:L170-L321` and `L3794-L3870`. Prior A1/PLAN/B04 review confirmed zero server-side License Daemon locators are identified in A1, the evidence return, or PLAN.
+- **Factual Observation:**
+  - **Marketplace caller (`marketplace/server.js:L170-L321, L3794-L3870`, reused from PSV-02):** `invokeSprint12LicensingAuthority(acqId, assetId, buyerId)` ignores parameter `acqId` (`L172`), sends no `Idempotency-Key` or stable operation ID in headers (`L217-L218`) or body (`L202-L210`), executes three forward `POST` requests (`/prepare` `L248`, `/sign` `L277`, `/submit` `L303`, 2500ms timeout `L212, L230`) inside open PostgreSQL `store.withTransaction` (`L3836`), stores `prepare_id` (`L265`) solely in volatile memory, calls no status/receipt lookup endpoint, and throws generic errors (`ERR_LICENSING_AUTHORITY_UNAVAILABLE` / `ERR_LICENSING_MALFORMED_RESPONSE`) without distinguishing `CONFIRMED_FAILURE`, `PENDING`, and `UNKNOWN`. Every retry starts a new `POST /prepare`.
+  - **License Daemon server-side contract:** No bounded server/API locator is present in A1, the evidence return, or PLAN.
+- **Interpretation (Separated from Observation):**
+  - The examined Marketplace caller neither transmits/reuses a stable operation identity nor queries authoritative outcomes; timeout/transport failure rolls back the local transaction without proving remote failure. Server-side idempotency, status lookup, and signed receipt capabilities are not inferred from the client and remain unverified.
+- **Acceptance Predicate:** **OPEN** — Authoritative server-side outcome and correlation contract remain **`NOT VERIFIED — NO BOUNDED LOCATOR`**.
+- **Inspection Note:** **No new source inspection permitted or performed** (PSV-02 caller evidence reused verbatim; server-side route discovery and alternate provider search excluded per handoff).
+
+#### E-04 — B-05: Final Child `.nx` Producer and Storage Reference
+- **Status:** **`PARTIAL`** *(wrapper hash byte-domain & standalone `.nx` forge verified from cited locators; Album child `.nx` producer, child-byte hashing, and durable child storage reference: `NOT VERIFIED — NO BOUNDED LOCATOR IN A1`)*
+- **Repository / Commit / Path / Line Range Actually Inspected:** `whisnu/nexa`, branch `main`, commit `fc08a5c7ac6aa1b0e4bcf64dc264666f149e1956`, `marketplace/server.js:L762-L770, L2221-L2249, L4269-L4312, L4365-L4395, L4457-L4467` (cited in E-04), `studio-desktop/main.js:L630-L838, L1097-L1212` (cited in Evidence Index #8 & E-05), plus reused PSV-01 `storage/internal/store/storage_engine.go:L164-L231`.
+- **Factual Observation:**
+  - **Wrapper hash byte-domain (`marketplace/server.js:L762-L770, L2231, L4270-L4282, L4308-L4311, L4365-L4366, L4457-L4458`):** `computeFileSha256(session.spool_path)` (`L762-L770, L2231`) hashes byte `0..EOF` of the single uploaded delivery package spool file, stores it in `catalog_snapshots.package_sha256`, `acquisitions.acquired_package_sha256`, and `entitlements.acquired_package_sha256`, pushes the spool to Storage Engine (`pushToStorageNode` `L773`, stored at `verified/<package_sha256>.nx` per `storage_engine.go:L217`), and binds buyer download/sidecar authorization to `storageObjectId` + `packageSha` (`L4270-L4282, L4308-L4311, L4365-L4366, L4457-L4458`). `canonicalAssetHash = verifierResult.sha256_hash` (`L2235`) stores the payload hash reported by `runCanonicalVerifier`, not a child `.nx` member file hash.
+  - **Standalone `.nx` forging (`studio-desktop/main.js:L713-L824`):** `forge-asset-wizard` produces a single `.nx` file at `outputPath` via `NexaSdk.forgeAsset(...)` (`L713-L726`) and reads `manifest.asset_hash` and `certID = sha256(meta.signatureBytes)` (`L734-L737`). No complete-file SHA-256 of the forged `.nx` file bytes is computed or persisted in `L733-L824`.
+  - **Album child `.nx` producer & durable child storage reference:** No Album multi-member child `.nx` finalization point, child-file byte hash computation, or durable child storage reference exists in the cited A1/evidence-return/PLAN locators.
+- **Interpretation (Separated from Observation):**
+  - Wrapper hash (`acquired_package_sha256` = uploaded package spool bytes `0..EOF`) is confirmed strictly distinct from payload-internal hash (`manifest.asset_hash` / `verifierResult.sha256_hash`). No existing Album child `.nx` producer or durable child storage reference is evidenced in A1 (`NOT VERIFIED — NO BOUNDED LOCATOR IN A1`); child `.nx` hashing and storage mapping under Option A additive tables are future WP-02/WP-05 implementation work.
+- **Acceptance Predicate:** **OPEN FOR CHILD PRODUCER / STORAGE REFERENCE** — Wrapper hash domain is verified; final Album child `.nx` producer and durable child storage reference remain **`NOT VERIFIED — NO BOUNDED LOCATOR IN A1`**.
+- **Inspection Note:** Bounded read restricted strictly to E-04 cited `marketplace/server.js` wrapper-hash lines and E-05 cited `studio-desktop/main.js` handlers; no broad search performed.
+
+#### E-05 — NC-06: NX Studio Desktop Save / Reload / Publication Boundary
+- **Status:** **`VERIFIED`**
+- **Repository / Commit / Path / Line Range Actually Inspected:** `whisnu/nexa`, branch `main`, commit `fc08a5c7ac6aa1b0e4bcf64dc264666f149e1956`, `studio-desktop/main.js:L46-L48, L278-L303, L446-L485, L629-L870, L1020, L1097-L1240` (cited handlers `L682-L870` and `L1097-L1240`, plus directly adjacent definitions/handlers in the same file required to interpret `AUTOSAVE_FILE` at `L801`, `forge-asset-wizard` entry at `L630`, and draft save/load). No Studio-wide search performed.
+- **Factual Observation:**
+  - **Project / draft persistence boundary (`studio-desktop/main.js:L46-L48, L278-L303, L446-L485, L800-L803`):**
+    1. *Autosave:* `AUTOSAVE_FILE = path.join(userDataDir, 'autosave.json')` (`L48`); IPC handlers `load-autosave` (`L279-L289`) and `save-autosave` (`L291-L303`) read/write JSON `state` via `fs.readFileSync` / `fs.writeFileSync`; deleted automatically on successful forge (`L801-L803`).
+    2. *Explicit Project Draft (`.nxdraft`):* IPC handlers `save-draft-file` (`L447-L462`) and `load-draft-file` (`L465-L485`) serialize/deserialize JSON `draftContent` to/from user-selected `*.nxdraft` files via `JSON.stringify`/`JSON.parse`.
+  - **Standalone forge boundary (`L630-L838`):** `ipcMain.handle('forge-asset-wizard', ...)` takes single `params.audioPath` (`L661`), optionally compresses via `ffmpegBroker` (`L672-L696`), invokes `NexaSdk.forgeAsset(...)` (`L713-L726`) producing a single `.nx` container at `outputPath` (`L644`), generates optional Genesis `ownershipCert` (`L746-L764`) and optional `<outputPath>.nxcert` (`L786-L796`), and returns `{ success, outputPath, filename, size, certificateID, manifest, signatureHex, pubKeyHex, registrySidecar, ownershipCertificate }` (`L810-L824`).
+  - **Standalone publication entry point (`L1020, L1097-L1240`):** `ipcMain.handle('publish-asset', ...)` takes `{ assetPath, metadata, options }` (`L1099`), unpacks single container manifest (`L1120`), reads companion `.nxcert` (`L1126-L1150`), derives `distributionMode` (`L1159-L1172`), instantiates `new NXPublishPipeline(assetPath, ...)` (`L1180-L1190`, tracked by `sessionId` in `activePipelines` at `L1195` with `publish-pause`/`publish-resume`/`publish-cancel` at `L1215-L1240`), calls `pipeline.initSession(mergedMetadata)` (`L1193`), and uploads chunks via `pipeline.uploadChunks(0)` (`L1207`).
+- **Interpretation (Separated from Observation):**
+  - Existing Studio persistence is file-based JSON (`autosave.json`, `.nxdraft`) and publication operates through a single-asset IPC handler (`publish-asset` → `NXPublishPipeline(assetPath, ...)`). An additive Album project persistence layer (distinct Album document/schema holding explicit `album_id`, revision, and ordered child `.nx` member list/hashes) and dedicated additive Album publish IPC handlers can be added alongside these handlers without modifying standalone `.nxdraft`, `forge-asset-wizard`, or `publish-asset` behavior.
+- **Acceptance Predicate:** **MET** — Existing save/reload (`.nxdraft` / `autosave.json`), forge, and publication boundaries are sufficiently evidenced to plan additive Album extension while preserving standalone behavior.
+- **Inspection Note:** Bounded read limited strictly to cited `studio-desktop/main.js:L682-L870, L1097-L1240` and directly adjacent definitions in `studio-desktop/main.js` (`L46-L48, L278-L303, L446-L485, L629-L681`). No Studio-wide search performed.
+
+#### E-06 — B-09: Genesis Trust-Anchor Termination
+- **Status:** **`PARTIAL`** *(Genesis preimage & cryptographic verifier verified; independent trust-anchor termination remains `NOT FOUND IN EXAMINED SCOPE` / `NOT VERIFIED`)*
+- **Repository / Commit / Path / Line Range Actually Inspected:** `whisnu/nexa`, branch `main`, commit `fc08a5c7ac6aa1b0e4bcf64dc264666f149e1956`, `sdk/typescript/src/sdk.ts:L205-L260` and `sdk/typescript/src/ownership.ts:L20-L35` (cited in E-06); Go Identity findings reused without new inspection from A1 Supplement `A-SUP-01`/`A-SUP-02` (`internal/domain/identity.go:L62-L78`, `internal/engine/identity/verifier.go:L14-L31, L131, L156, L181-L224`, `pkg/nexa/identity.go:L17-L30`). No trust-store or repository-wide search performed.
+- **Factual Observation:**
+  - **TypeScript SDK (`sdk/typescript/src/sdk.ts:L205-L260`, `sdk/typescript/src/ownership.ts:L20-L35`):** Extracts embedded `ownCert = regCert.ownership_certificate` (`L234`), checks optional match with caller-supplied `pubKey` (`L238-L241`), serializes 8 fields (`asset_id`, `creator_public_key`, `effective_at`, `issued_at`, `issuer_id`, `previous_cert_ref`, `subject_id`, `underlying_cert_id`, `L242-L251`), loads `ownKeyObj = NexaCrypto.loadPublicKey(ownCert.creator_public_key)` directly from the embedded credential (`L253`), checks `certIdMatches` (`L254`), and verifies Ed25519 signature (`L255`). Outer `regCert.issuer_signature` is verified against caller-supplied `registryPubKey` (`L207-L226`). No trust-anchor store or pinned root loader is referenced inside `L205-L260`.
+  - **Go Identity engine (`A-SUP-01`, `A-SUP-02`, reused):** Stateless `IdentityVerifier{}` ingests `assertion.GenesisRootKey` directly from untrusted caller input (`verifier.go:L131, L156`) and verifies 13-field RFC 8785 JCS via Ed25519 (`verifier.go:L199-L224`). No trust-anchor store or pinned root repository exists in `IdentityVerifier`.
+- **Interpretation (Separated from Observation):**
+  - Cryptographic verification of Genesis preimages is verified, but neither TS SDK nor Go `IdentityVerifier` terminates verification at an independently provisioned/pinned trust anchor outside the credential being verified (`ownCert.creator_public_key` and `assertion.GenesisRootKey` come from the credential itself, and `registryPubKey`/`pubKey` are opaque caller arguments).
+- **Acceptance Predicate:** **OPEN** — Independent trust-anchor termination is **not established** (`NOT FOUND IN EXAMINED SCOPE` inside cited verifiers; external provisioning remains `NOT VERIFIED`).
+- **Inspection Note:** Direct read limited strictly to E-06 cited `sdk/typescript/src/sdk.ts:L205-L260` and `sdk/typescript/src/ownership.ts:L20-L35`; Go findings reused from A1 `A-SUP-01`/`A-SUP-02`. No new B-09 PSV executed for E-06.
+
+#### E-07 — B-09: Individual Creator and Organization Subject / Key Lineage
+- **Status:** **`PARTIAL`** *(Organization lineage/recovery verified in Go; Individual Creator structurally accepted by Go resolver with 0 dedicated e2e tests, while TS SDK/Studio Genesis uses static raw hex keys without URN or rotation lineage)*
+- **Repository / Commit / Path / Line Range Actually Inspected:** `whisnu/nexa`, branch `main`, commit `fc08a5c7ac6aa1b0e4bcf64dc264666f149e1956`, `internal/domain/identity.go:L26-L59`, `internal/engine/identity/subject.go:L13-L56`, `sdk/typescript/src/ownership.ts:L13-L35` (all cited in E-07); Go lineage/active-key/verifier findings reused without new inspection from A1 Supplement `B-SUP-01`/`B-SUP-02` (`internal/domain/identity.go:L62-L114`, `internal/engine/identity/lineage.go:L15-L154`, `internal/engine/identity/active_key.go:L14-L154`, `internal/engine/identity/verifier.go:L77-L81, L156-L170`).
+- **Factual Observation:**
+  1. **Organization Identity (`SubjectTypeOrganization = "ORGANIZATION"`, `identity.go:L31, L52-L59`):**
+     - *Representation & key binding:* `OrganizationSubject` (`L52-L59`) and `IdentityAssertion` (`L62-L78`); deterministic URN `urn:nexa:id:<sha256(raw32ByteEd25519PubKey)>` via `DeriveSubjectID` / `VerifySubjectIDContinuity` (`subject.go:L13-L56`).
+     - *Root / recovery / active-key lineage & timestamp resolution (`B-SUP-01`, reused):* `Verify2StepRootRecovery` + `ResolveRootAuthorityAt` (`lineage.go:L15-L154`) enforce recovery digest + Ed25519 signature, effective timestamp ordering, and branching conflict rejection. `ResolveActiveSigningAuthorityAt` (`active_key.go:L93-L154`) enforces monotonic `SequenceNumber`, predecessor key continuity, and conflict rejection.
+     - *Verifier path:* `IdentityVerifier.ExecutePipeline` (`verifier.go:L77-L81, L131, L156-L224`); tested with Organization fixtures (`TestVerificationPipelineVerified`, `TestVerify2StepRootRecovery`, `TestActiveKeyAuthorizationSequenceRules`).
+  2. **Individual Creator Identity (`SubjectTypeIndividual = "INDIVIDUAL"`, `identity.go:L30`; TS SDK `ownership.ts:L13-L35`):**
+     - *Go identity engine (`B-SUP-02`, reused):* `ExecutePipeline` accepts `SubjectTypeIndividual` (`verifier.go:L77`) and calls `ResolveRootAuthorityAt` / `ResolveActiveSigningAuthorityAt` identically without `subject_type` branching; `ActiveKeyAuthorizationAssertion` (`identity.go:L99-L114`) has no `subject_type` field; `DeriveSubjectID` (`subject.go:L13-L20`) is key-based. However, no `IndividualSubject` struct parallels `OrganizationSubject` (`identity.go:L52-L59`), and **0 dedicated end-to-end Individual Creator pipeline tests** exist in examined scope (`B-SUP-02`).
+     - *TypeScript SDK / Studio (`ownership.ts:L13-L35`, `sdk.ts:L234-L259`, `studio-desktop/main.js:L743`):* `OwnershipCertificate` binds raw hex `creator_public_key` directly to `asset_id` and `subject_id` (e.g., `CREATOR-<pubKeyHex[:16]>`) with static timestamps and **no URN derivation, no root recovery chain, and no key rotation lineage**.
+- **Interpretation (Separated from Observation):**
+  - Organization key lineage and timestamped root/active-key resolution are `SUPPORTED` in Go (trust anchor still open per E-06). Individual Creator lineage is `PARTIAL`: Go resolvers do not reject `SubjectTypeIndividual`, but end-to-end Individual pipeline execution is untested, and TS SDK/Studio Genesis certificates use static keys with no rotation or URN lineage. Individual key rotation is **not** inferred from Organization lineage.
+- **Acceptance Predicate:** **MET FOR CHARACTERIZATION / OPEN PREDICATES EXPLICIT** — Both classes are separately characterized; missing Individual e2e pipeline test coverage and TS SDK rotation/URN lineage remain explicit.
+- **Inspection Note:** Direct read limited to E-07 cited `internal/domain/identity.go:L26-L59`, `internal/engine/identity/subject.go:L13-L56`, and `sdk/typescript/src/ownership.ts:L13-L35`; `lineage.go`/`active_key.go`/`verifier.go` reused from A1 `B-SUP-01`/`B-SUP-02`. No new B-09 PSV executed for E-07.
+
+#### E-08 — B-09: Registry / Federated Issuer Provenance and Offline Trust
+- **Status:** **`PARTIAL`** *(online caller-pinned Registry/Federation evaluation evidenced; offline self-contained cryptographic Registry proof & independent anchor provisioning: `NOT FOUND IN EXAMINED SCOPE` / `NOT VERIFIED`)*
+- **Repository / Commit / Path / Line Range Actually Inspected:** `whisnu/nexa`, branch `main`, commit `fc08a5c7ac6aa1b0e4bcf64dc264666f149e1956`, `sdk/typescript/src/sdk.ts:L205-L230`, `sdk/typescript/src/registry.ts:L1-L120`, and `migrations/003_registry_identity.sql:L1-L9` (all previously cited); Go Registry/Federation findings reused without new inspection from A1 Supplement `D-SUP-01`, `D-SUP-02`, `D-SUP-03` (`internal/domain/registry_identity.go:L13-L63`, `internal/service/service.go:L62-L71`, `internal/domain/federation.go:L5-L18`, `internal/engine/federation/evaluator.go:L57-L90, L203-L290`).
+- **Factual Observation:**
+  - **Go `RegistryIdentity` (`D-SUP-01`, reused):** `CanonicalJCS()` signs 6 fields (`api_version`, `endpoint_url`, `expires_at`, `issued_at`, `public_key`, `registry_id`) with `s.cfg.IssuerPrivateKey` (`service.go:L69`) and verifies via `ed25519.Verify` (`registry_identity.go:L62`). `SupportedFeatures` is excluded from `CanonicalJCS()` and unauthenticated.
+  - **Go Federation `Evaluator` (`D-SUP-02`, `D-SUP-03`, reused):** Trusts a Registry solely via caller-injected `RegistryTarget.PublicKey` (`AllowUnpinnedRegistries=false` rejects unpinned registries fail-closed at `evaluator.go:L204-L211`; confirms `regId.PublicKey == target.PublicKey && regId.VerifySignature()` at `L265`). Relies exclusively on live HTTP queries; when `len(cfg.Registries) == 0` or offline, returns `TrustResult: UNKNOWN`, `EvidenceCompleteness: NONE` (`L74-L85`). Zero offline self-contained cryptographic Registry proof structure exists in examined scope.
+  - **TS SDK (`sdk.ts:L205-L230`, `registry.ts:L8-L120`):** Verifies `regCert.issuer_signature` over 6-field JCS (`certificate_id`, `issued_at`, `issuer`, `status`, `valid_until`, `creatorKey`) with 5-field fallback (`sdk.ts:L211-L226`) using caller-supplied `registryPubKey`; `NexaRegistryClient` (`registry.ts:L23-L103`) performs online HTTP queries (`/v1/info`, `/v1/certificates/:id`, `/v1/certificates/batch`). No independent trust-anchor store is referenced in `sdk.ts:L205-L230` or `registry.ts:L1-L120`.
+  - **Prior Citation Correction (`migrations/003_registry_identity.sql:L1-L9`):** File is 9 lines defining `registry_identity_settings(registry_id, public_key, endpoint_url, api_version, created_at, updated_at)` — **not** a `registries` table with `trust_status` as previously summarized in Matrix B Rows 4–5.
+- **Interpretation (Separated from Observation):**
+  - Online caller-pinned Registry verification is evidenced, but `SupportedFeatures` is unauthenticated, trust-anchor provisioning outside caller-injected configuration is unverified, and independently anchored offline Registry proof is absent from examined scope. Online lookup does not establish offline trust.
+- **Acceptance Predicate:** **OPEN** — Independent trust-anchor provisioning and offline self-contained Registry proof are **not established** (`PARTIAL`; offline proof `NOT FOUND IN EXAMINED SCOPE`).
+- **Inspection Note:** Direct read limited strictly to already-cited `sdk.ts:L205-L230`, `registry.ts:L1-L120`, and `migrations/003_registry_identity.sql:L1-L9`; Go findings reused from A1 `D-SUP-01..D-SUP-03`. No new search or B-09 PSV executed.
+
+#### E-09 — B-09: Native Signed Revocation / Status Evidence
+- **Status:** **`PARTIAL`** *(issuance function exists, but `RevokedKeys` is omitted from signature preimage, `ListSignature` verifier is `NOT FOUND IN EXAMINED SCOPE`, issuer key authority/distribution is `NOT VERIFIED`, and `ONLINE_FRESH` is a caller boolean)*
+- **Repository / Commit / Path / Line Range Actually Inspected:** **No new source inspection performed** (aside from `migrations/003_registry_identity.sql:L1-L9` citation correction noted in E-08). Reuses A1 Supplement `E-SUP-01`, `E-SUP-02`, `E-SUP-03` (`whisnu/nexa`, branch `main`, commit `fc08a5c7ac6aa1b0e4bcf64dc264666f149e1956`: `internal/domain/registry_identity.go:L24-L29`, `internal/service/service.go:L75-L88, L306`, `internal/config/config.go:L140-L158`, `internal/domain/identity.go:L158-L174`, `internal/engine/identity/verifier.go:L34-L49`, `internal/domain/ownership.go:L108`).
+- **Factual Observation:**
+  - **Signed preimage (`E-SUP-02`, reused):** `GetRegistryKeyRevocations` (`service.go:L75-L88`) constructs `RegistryKeyRevocationList{RegistryID, RevokedKeys: []string{}, UpdatedAt}` and signs `canonStr := fmt.Sprintf('{"registry_id":"%s","updated_at":"%s"}', ...)` using `s.cfg.IssuerPrivateKey` (`L84-L86`). **`RevokedKeys` is completely excluded from the signed preimage**; `ListSignature` binds only metadata (`registry_id`, `updated_at`), not the revoked key set.
+  - **Issuer authorization / key provenance (`E-SUP-02`, reused):** `s.cfg.IssuerPrivateKey` (`ISSUER_PRIVATE_KEY_HEX`) and `s.cfg.IssuerPublicKey` (`ISSUER_PUBLIC_KEY_HEX`) are local node config values (`config.go:L140-L158`). Network-level issuer authorization and verifier key distribution are `NOT VERIFIED FROM AVAILABLE EVIDENCE`.
+  - **Verifier (`E-SUP-02`, reused):** Verifier for `ListSignature` is **`NOT FOUND IN EXAMINED SEARCH SCOPE`** (`internal/`, `pkg/`, `apps/`).
+  - **Status / freshness (`E-SUP-01`, reused):** `FreshnessOnlineFresh` vs `FreshnessOfflineCached` (`verifier.go:L34-L49`) maps directly from caller boolean `!isOffline` (`ONLINE_CLASSIFICATION — ONLINE FRESHNESS NOT ESTABLISHED`); `isRevoked` is likewise a caller boolean input.
+  - **Distinction from future Album Dual-Horizon evaluation (`E-SUP-03`, reused):** `revoked_at` exists only in audit log metadata (`service.go:L306`) and `recorded_at` only in `OwnershipEvent` (`ownership.go:L108`); zero verifier logic compares `revoked_at` vs `recorded_at` (post-authorization WP-04 work).
+- **Interpretation (Separated from Observation):**
+  - Existing native CRL signing does not authenticate the revoked-key set, lacks verified issuer-key authority/distribution, and lacks a verifier in examined scope. This is an existing native-proof gap independent of future post-authorization Album Dual-Horizon evaluation.
+- **Acceptance Predicate:** **OPEN** — Native revocation/status payload authenticity, issuer provenance, and verifier remain **not established**.
+- **Inspection Note:** **No new source inspection performed** (reuses A1 Supplement `E-SUP-01..E-SUP-03` plus E-08 `migrations/003_registry_identity.sql:L1-L9` citation correction).
+
+#### E-10 — B-09: Generic Native Delegation Semantics *(Uses the Single Permitted Adjacent B-09 Clarification)*
+- **Status:** **`PARTIAL`** *(generic 3-level JCS Ed25519 delegation signature, root-linked issuer authorization, validity window, scope subsetting, and depth/subdelegation enforcement are `VERIFIED`; delegation-revocation evaluation in `ResolveDelegatedAuthorityChain` is `NOT FOUND IN EXAMINED SCOPE`)*
+- **Single Permitted Adjacent B-09 Clarification Declaration (Per Handoff §1):**
+  - *Existing A1 citation & discrepancy:* A1 Supplement `F-SUP-01` cited `internal/engine/identity/delegation.go:L13-L115`, whereas prior Matrix B Row 6 and Evidence Index #6 mistakenly cited `internal/engine/identity/verifier.go:L180-L210` (actually `IdentityAssertion` verification) and `internal/domain/ownership.go:L100-L106` (actually `OwnershipEvent`). Line `116` of `delegation.go` immediately begins `ResolveDelegatedAuthorityChain`.
+  - *Single ambiguity:* Whether and how delegator issuer authorization, validity, revocation, and subdelegation depth/rules are enforced across a multi-hop delegation chain.
+  - *Exact adjacent path/line inspected:* `internal/engine/identity/delegation.go:L116-L235`.
+- **Repository / Commit / Path / Line Range Actually Inspected:** `whisnu/nexa`, branch `main`, commit `fc08a5c7ac6aa1b0e4bcf64dc264666f149e1956`, already-cited `internal/domain/identity.go:L124-L144`, `internal/domain/ownership.go:L20-L42, L84-L110`, `internal/engine/identity/verifier.go:L175-L230`, `internal/engine/identity/delegation.go:L1-L115`, plus the **one permitted adjacent clarification** `internal/engine/identity/delegation.go:L116-L235`.
+- **Factual Observation:**
+  - **Prior citation discrepancy corrections:**
+    - `internal/engine/identity/verifier.go:L180-L210` is Step 4 of `IdentityVerifier.ExecutePipeline` (`IdentityAssertion` Ed25519 JCS verification), **not** `VerifyDelegation`.
+    - `internal/domain/ownership.go:L100-L106` defines `OwnershipEvent`, **not** `AllowedDelegationScopes`; the closed Sprint 11 allowlist `IsValidDelegationScope` is at `internal/domain/ownership.go:L20-L42` (`METADATA_UPDATE_CLAIM`, `OWNERSHIP_EVIDENCE_SUBMISSION`, `OWNERSHIP_HISTORY_ADMINISTRATION`) and `OwnershipDelegation` is at `L84-L98`.
+  - **Signed preimage (`internal/engine/identity/delegation.go:L14-L81`):** `VerifyDelegationAssertion` checks `SpecVersion == "1.0"`, `SignatureAlgorithm == "Ed25519"`, mandatory fields, and RFC 3339 timestamps (`L18-L35`), then verifies Ed25519 signature using `ParentPublicKey` (`L38-L47, L75-L78`) over 17-field RFC 8785 JCS (`spec_version`, `assertion_type`, `assertion_id`, `subject_id`, `delegator_subject_id`, `delegator_level`, `parent_public_key`, `delegate_public_key`, `delegated_scope`, `allow_subdelegation`, `max_delegation_depth`, `current_depth`, `issued_at`, `effective_at`, `expires_at`, `nonce`, `signature_algorithm`, `L50-L73`).
+  - **Delegator issuer authorization (`delegation.go:L117-L162`):** `ResolveDelegatedAuthorityChain` resolves `currentRootAtT` via `ResolveRootAuthorityAt(...)` (`L118`), walks `DelegatePublicKey -> ParentPublicKey` up to 2 hops (`L132-L158`), and rejects unless `chain[0].ParentPublicKey == currentRootAtT` (`L160-L162`). *(Root trust anchoring inherits E-06.)*
+  - **Delegate subject/key binding (`identity.go:L129-L133`, `delegation.go:L135, L151-L152`):** Binds `DelegatePublicKey`, `ParentPublicKey`, `SubjectID`, and `DelegatorSubjectID` in the signed JCS payload; traversal matches `DelegatePublicKey` case-insensitively (`L135`).
+  - **Scope / purpose validation (`delegation.go:L84-L97, L179-L194`; `ownership.go:L20-L42`):** `DelegationAssertion` carries generic `DelegatedScope []string` (`identity.go:L134`); `CheckScopeSubsetting` enforces `child_scope ⊆ parent_scope` (`L84-L97, L192`), and subdelegation requires `domain.ScopeDelegation` on the parent (`L179-L189`). Neither `delegation.go` nor Sprint 11 `IsValidDelegationScope` (`ownership.go:L20-L42`) defines or recognizes `ALBUM_MEMBERSHIP_SIGNING` or `album_id` (`F-SUP-02`).
+  - **Validity (`delegation.go:L27-L35, L135-L138`):** Validates timestamp format (`IssuedAt`, `EffectiveAt`, `ExpiresAt`) and requires `del.EffectiveAt <= targetTimestamp` and (`del.ExpiresAt == "" || del.ExpiresAt >= targetTimestamp`).
+  - **Depth & subdelegation enforcement (`delegation.go:L100-L114, L132, L166-L195`):** `CheckSubdelegationDepth` forbids `DelegatorLevel >= 2 || CurrentDepth >= 2` (`L105`) and enforces `CurrentDepth < MaxDelegationDepth` when `MaxDelegationDepth > 0` (`L109`). `ResolveDelegatedAuthorityChain` enforces `parentDel.AllowSubdelegation == true` (`L175`), parent `SCOPE_DELEGATION` (`L180-L189`), and `child_scope ⊆ parent_scope` (`L192`).
+  - **Revocation of delegation (`identity.go:L125-L144`, `delegation.go:L117-L235`):** `DelegationAssertion` contains no `Revoked` field, and `ResolveDelegatedAuthorityChain` has **no delegation-revocation check** or revoked-delegation list parameter. `ValidateRevocationKey` (`L204-L235`) verifies only whether a key holds `SCOPE_REVOCATION` (or is Level 0 root) to issue revocations, not whether a delegation link itself was revoked. (`OwnershipDelegation` at `ownership.go:L96` has `Revoked bool`, but is not evaluated by `delegation.go`.)
+- **Interpretation (Separated from Observation):**
+  - Generic native delegation foundations in `internal/engine/identity/delegation.go` support signed 17-field JCS verification, root-linked 3-level chain resolution, validity windows, scope subsetting, and explicit depth/subdelegation enforcement (`allow_subdelegation`, `SCOPE_DELEGATION`, max depth 2). Two distinct gaps remain: (1) delegation revocation evaluation is `NOT FOUND IN EXAMINED SCOPE` in `ResolveDelegatedAuthorityChain` (existing native-proof gap), and (2) `ALBUM_MEMBERSHIP_SIGNING` scope recognition and `album_id` binding are post-authorization WP-04 work.
+- **Acceptance Predicate:** **PARTIALLY MET** — Generic delegation preimage, issuer root-chain authorization, key binding, scope subsetting, validity, and depth/subdelegation enforcement are `VERIFIED`; delegation-revocation evaluation remains `NOT FOUND IN EXAMINED SCOPE` (and root anchor termination links to E-06).
+- **Inspection Note:** Used the **single permitted adjacent B-09 clarification** (`internal/engine/identity/delegation.go:L116-L235`); no other B-09 files outside E-06..E-10 citations were inspected.
+
+---
+
 ## 7. UNRESOLVED ITEMS AND EXACT REASON
 
 In compliance with §16.21.10.7 item 7 and §3.1 of the corrective handoff, the following table details every unresolved planning item using strictly authorized classification statuses:
@@ -162,16 +333,16 @@ In compliance with §16.21.10.7 item 7 and §3.1 of the corrective handoff, the 
 
 ## 8. SCOPE ATTESTATION
 
-In compliance with §16.21.10.6, §16.21.10.7 item 8, and the Bounded PSV Clarification handoff, Lead Programmer hereby formally attests:
+In compliance with §16.21.10.6, §16.21.10.7 item 8, the prior PSV-01/PSV-02 handoff, and the AA Targeted Gate B Residual Evidence Handoff (E-01–E-10), Lead Programmer hereby formally attests:
 
-1. **No Repeated Search or Audit:** Programmer has not repeated A1, PSV-R10/R10A, or any search scope already closed in §16.18. Only the two bounded source inspections (**PSV-01** on `storage/internal/store/storage_engine.go` and **PSV-02** on `marketplace/server.js:L170-L321, L3794-L3870`) were performed.
-2. **No Repository-Wide Sweeps or Matrix B Expansion:** Programmer has not executed repository-wide or cross-repository grep sweeps, full test-suite runs, load tests, benchmarks, backup/restore tests, or runtime experiments, and has executed **zero additional PSV on Matrix B (B-09)**.
-3. **No Server-Side Inference from HTTP Client:** Programmer has not inferred external License Daemon server-side capabilities from the Marketplace HTTP client and has recorded all unlocated server-side and operational contracts strictly as `NOT VERIFIED — NO BOUNDED LOCATOR`.
-4. **No Implementation or Mutation:** Programmer has not built, prototyped, implemented, refactored, or modified Album Handling, Album Signer, Membership Authority, Manifest verifier, persistence adapters, or proof adapters.
-5. **Zero Source / Schema Change:** Programmer has not modified any source code, SDK, SQL, DDL/DML, migrations, endpoints, configurations, secrets, trust stores, or deployment state.
+1. **No Repeated Search or Audit:** Programmer has not repeated A1, PSV-01, PSV-02, PSV-R10/R10A, or any closed source inspection. Prior findings are preserved untouched as historical evidence; E-03 and E-09 explicitly reused prior evidence with zero new source inspection.
+2. **Bounded Scope & Single Adjacent B-09 Clarification Limit Honored:** No repository-wide or cross-repository search, grep sweep, alternate-provider/storage exploration, full test suite, benchmark, load test, deployment check, live DB inspection, or runtime experiment was executed. For B-09 (E-06–E-10), at most **one** adjacent native-proof clarification (`internal/engine/identity/delegation.go:L116-L235`) was declared and executed to resolve the A1 citation discrepancy and chain-evaluation ambiguity in E-10.
+3. **No Server-Side Inference from HTTP Client:** Programmer has not inferred external License Daemon server-side capabilities from the Marketplace HTTP client and has recorded all unlocated server-side, migration-runner, ownership, and operational contracts strictly as `NOT VERIFIED — NO BOUNDED LOCATOR`.
+4. **No Implementation or Mutation:** Programmer has not built, prototyped, implemented, refactored, or modified Album Handling, Album Signer, `ALBUM_MEMBERSHIP_SIGNING`, Membership Authority carrier, Tier-2 carrier, Manifest verifier, Album-wide Authority Designation, persistence adapters, or proof adapters.
+5. **Zero Source / Schema / Runtime Change:** Programmer has not modified any source code, SDK, tests, SQL, DDL/DML, migrations, endpoints, configurations, secrets, keys, trust stores, `jniLibs/libnexa.so`, shared Player components, or deployment state.
 6. **Single Deliverable Discipline:** Only `evidence/postsprint16-presprint17/PE-02_GATE_B_BOUNDED_PLANNING_EVIDENCE_RETURN.md` has been updated. No second report, ZIP, patch, or source bundle was created.
-7. **Baseline Protection:** Sprint 16 and PE-01 frozen baselines remain completely untouched and preserved 100%; Zero-DDL and approved contracts remain unchanged.
-8. **No Unilateral Decisions:** Programmer has made no product or architecture decisions and defers Gate-B disposition to AA and implementation authorization to PO.
+7. **Baseline Protection:** Sprint 16 and PE-01 frozen baselines remain completely untouched and preserved 100%; Sprint 17 remains `NOT STARTED`.
+8. **No Unilateral Decisions:** Programmer supplies factual evidence only and defers Gate-B reassessment to AA and implementation authorization to PO.
 
 ---
 
@@ -261,4 +432,21 @@ Exact source citations supporting positive claims in this return (Commit: `fc08a
 
 8. **NX Studio Single-Asset Pipeline:**
    - **Path:** `studio-desktop/main.js#L682-L870, L1097-L1240`
-     - *Establishes:* Studio desktop IPC handlers `forge-asset` and `publish-asset` operate strictly on single `.nx` files.
+     - *Establishes:* Studio desktop IPC handlers `forge-asset-wizard` (`L630-L838`) and `publish-asset` (`L1097-L1212`) operate strictly on single `.nx` files.
+
+9. **AA Targeted Residual Clarification Citations (E-01–E-10) & Citation Discrepancy Corrections:**
+   - **E-01 (`marketplace/db/schema.postgres.sql#L63-L85, L107-L114, L117`):**
+     - *Excerpt:* `payment_orders ( order_id VARCHAR(128) PRIMARY KEY, acquisition_id VARCHAR(128) NOT NULL REFERENCES acquisitions(acquisition_id), ... )`; `acquisitions ( acquisition_id VARCHAR(128) PRIMARY KEY, ... )`; `entitlements ( entitlement_id VARCHAR(128) PRIMARY KEY, acquisition_id VARCHAR(128) NOT NULL UNIQUE REFERENCES acquisitions(acquisition_id), license_key VARCHAR(255) NOT NULL UNIQUE, ... )`.
+     - *Establishes:* All three target PK domains are exact `VARCHAR(128)` (`payment_orders.order_id`, `acquisitions.acquisition_id`, `entitlements.entitlement_id`), preservable verbatim by PE-02 additive columns without cast/truncation/frozen-table alteration.
+   - **E-02 (`marketplace/db/store.js#L6, L57-L65`):**
+     - *Excerpt:* `const SCHEMA_PATH = path.join(__dirname, 'schema.postgres.sql'); ... const schemaSql = fs.readFileSync(SCHEMA_PATH, 'utf8'); await client.query(schemaSql);`
+     - *Establishes:* Marketplace applies idempotent startup DDL without a version-tracking table in `store.js`; migration runner, minimum PG version declaration, and live DB owner/permissions lack bounded locators.
+   - **E-05 (`studio-desktop/main.js#L48, L278-L303, L446-L485, L629-L838, L1097-L1240`):**
+     - *Excerpt:* `AUTOSAVE_FILE = path.join(userDataDir, 'autosave.json')`; `save-draft-file`/`load-draft-file` (`*.nxdraft` JSON); `forge-asset-wizard` (`L630-L838`); `publish-asset` (`L1097-L1212`) → `new NXPublishPipeline(assetPath, ...)` (`L1180`).
+     - *Establishes:* Existing Studio file-based JSON draft persistence and single-asset forge/publish IPC boundaries suitable for non-breaking additive Album extension.
+   - **E-08 Citation Correction (`migrations/003_registry_identity.sql#L1-L9`):**
+     - *Excerpt:* `CREATE TABLE IF NOT EXISTS registry_identity_settings ( registry_id VARCHAR(64) PRIMARY KEY, public_key VARCHAR(128) NOT NULL, endpoint_url VARCHAR(255) NOT NULL, api_version VARCHAR(32) NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW() );`
+     - *Establishes:* Corrects prior Matrix B Rows 4–5 summary; table is `registry_identity_settings` with no `trust_status` column.
+   - **E-10 Citation Correction & Single Adjacent Clarification (`internal/engine/identity/delegation.go#L14-L235`, `internal/domain/identity.go#L124-L144`, `internal/domain/ownership.go#L20-L42, L84-L110`, `internal/engine/identity/verifier.go#L175-L230`):**
+     - *Excerpt:* `VerifyDelegationAssertion` (`delegation.go:L14-L81`, 17-field RFC 8785 JCS + Ed25519 via `ParentPublicKey`); `CheckScopeSubsetting` (`L84-L97`); `CheckSubdelegationDepth` (`L100-L114`); `ResolveDelegatedAuthorityChain` (`L117-L199`, Level 0→1→2 chain linking to `ResolveRootAuthorityAt`, `EffectiveAt`/`ExpiresAt` checks, `AllowSubdelegation`, `SCOPE_DELEGATION`, `CheckScopeSubsetting`, no delegation revocation check); `ValidateRevocationKey` (`L204-L235`).
+     - *Establishes:* Corrects prior Evidence Index #6 (`verifier.go:L180-L210` is `IdentityAssertion` verification and `ownership.go:L100-L106` is `OwnershipEvent`, while closed Sprint 11 allowlist is `ownership.go:L20-L42`) and proves full generic 3-level delegation chain semantics minus delegation-revocation evaluation.
