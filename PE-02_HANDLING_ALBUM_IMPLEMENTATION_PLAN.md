@@ -4772,7 +4772,7 @@ The PO must select one of the following mutually exclusive governance paths:
 - If the PO instead wishes to simplify any B-04/B-05/NC-06 invariant, that is not an implicit sub-choice: it requires a separate explicit written PO amendment identifying each invariant changed, its product/financial/security consequences, and the revised acceptance criteria. Until then, all currently approved invariants remain binding.
 - Option B is the governing default while no amendment is selected. If no compliant durable mechanism can be established, Gate B remains BLOCKED and the unresolved feasibility conflict returns to the PO; no silent workaround is allowed.
 
-**Decision status:** `PO DECISION REQUIRED — OPTION A OR OPTION B`. The PO's confirmation that Zero-DDL remains binding until explicit amendment is recorded; it is not itself selection of Option A or authorization to relax Zero-DDL. Until a written option selection is recorded, Zero-DDL remains in force and implementation remains unauthorized.
+**Historical decision-gate status — superseded by §16.21.12:** At the time §16.21.11.3 was written, the PO had not selected an option. The PO subsequently selected and approved Option A in §16.21.12. The earlier pending/default status is no longer current.
 
 #### 16.21.11.4 B-09 — native-proof compatibility versus future Album capability
 
@@ -4786,6 +4786,63 @@ The PO must select one of the following mutually exclusive governance paths:
 3. **Album-wide rights distinction:** existing member/asset-level ownership evidence must not be overstated as proof of Album-wide authority. The Album-wide rights/Authority Designation mechanism is part of the approved new Album-specific design and must be implemented under WP-04. Its absence today is not a requirement that it already exist before authorization. The native trust/identity foundations and the semantics needed to issue/verify that future authority must nevertheless remain compatible with the approved model.
 4. **AA disposition:** B-09 remains `BLOCKED — NATIVE TRUST / PROOF COMPATIBILITY NOT FULLY ESTABLISHED` only for the specific existing native-proof predicates in item 2. It is not blocked by the nonexistence of the new Album-specific carriers, capability issuance, Manifest integration, or Album-wide designation implementation. No universal absence claim is made from A1 or the bounded PSV.
 5. The six-category Matrix B remains an evidence map, not a demand for six already-implemented Album features. For any predicate that is only a future Album-specific adapter/carrier/evaluator, disposition is `NOT APPLICABLE TO PRE-AUTHORIZATION EXISTENCE` / post-authorization implementation requirement. For an existing native proof predicate whose signed representation, verifier, issuer/key lineage, revocation, or independent anchor cannot be established, retain the exact `NOT VERIFIED` / `NOT FOUND IN EXAMINED SCOPE` status and its bounded reason. No further PSV is requested by this subsection.
+
+
+### 16.21.12 PO — Final decision: Option A, limited additive-only non-breaking DDL amendment
+
+This subsection records the Product Owner's explicit final decision in response to the Decision Gate in §16.21.11.3. It controls over the earlier pending/default wording in §16.21.11.3 and any prior absolute Zero-DDL statement solely to the limited extent expressly amended here. All other approved product, security, integrity, financial, and frozen-baseline invariants remain binding.
+
+#### 16.21.12.1 Explicit PO decision and rationale
+
+**Decision: OPTION A — APPROVED.**
+
+The PO authorizes a narrowly scoped amendment to the former Zero-DDL constraint for PE-02 only: additive-only, non-breaking database schema additions required to durably represent PE-02-specific records. The PO's stated rationale is that PostgreSQL 14 is already operational and provides established ACID transactions, uniqueness constraints, row locking, WAL durability, and existing backup facilities. Rebuilding filesystem StorageEngine into a database-like persistence layer solely to preserve absolute Zero-DDL would add avoidable implementation complexity, operational risk, and delay.
+
+This rationale is recorded as the PO's decision basis; the cited PostgreSQL capabilities do not waive the requirement to design, test, and evidence the concrete PE-02 transaction, idempotency, recovery, and operational contracts.
+
+#### 16.21.12.2 Exact scope of amendment
+
+The amendment permits only new, additive, PE-02-specific database objects and the forward-only migrations necessary to create them, including objects needed for:
+
+1. Immutable Checkout Manifest and its durable identity/versioning.
+2. Per-member execution/settlement receipts and correlation/reconciliation state.
+3. Child member_sha256 mapping, while preserving the existing wrapper-domain meaning of acquired_package_sha256.
+4. Album identity and ordered-member relation.
+
+The precise table/column/index/constraint design is **not** pre-approved by this decision. AA must specify and review the proposed schema and migration plan against the existing PostgreSQL 14 baseline before implementation authorization.
+
+#### 16.21.12.3 Frozen baseline protection — non-negotiable
+
+1. All Sprint 16 and PE-01 tables, columns, constraints, indexes, records, APIs, and observable behavior—including acquisitions, entitlements, payment_orders, and related frozen structures—remain **100% unchanged and FROZEN**.
+2. No alteration, rename, drop, repurpose, destructive migration, backfill that changes frozen semantics, or compatibility-breaking change to any frozen object is permitted.
+3. PE-02 additions must be isolated and additive. Any required relationship to frozen data must be implemented without modifying the frozen schema or changing its established semantics; AA must identify and validate the exact linkage pattern during schema design.
+4. If a requirement cannot be met under these restrictions, stop and return the specific conflict to the PO. Do not silently widen the amendment.
+
+#### 16.21.12.4 Invariants retained in full
+
+Option A changes the permitted persistence mechanism; it does **not** simplify or waive any approved §16.8.1 invariant or B-04/B-05/NC-06 contract. The PE-02 design must still establish, as applicable:
+
+- deterministic lookup by stable logical/caller-supplied identity;
+- immutable manifest composition and create-once / no-overwrite semantics;
+- durable per-member receipts and explicit idempotency/correlation;
+- transaction and concurrency guarantees, including uniqueness and appropriate row-locking;
+- atomicity and integrity of persisted records and their relationships;
+- child .nx hash domain separation from the wrapper ZIP hash;
+- restart durability, retention, backup/restore, and recovery behavior;
+- reconciliation of external payment/license outcomes across CONFIRMED_SUCCESS, CONFIRMED_FAILURE, PENDING, and UNKNOWN, with no blind resend for pending/unknown outcomes.
+
+PostgreSQL ACID/WAL/backup facilities are enabling primitives, not automatic proof that every application-level invariant is satisfied.
+
+#### 16.21.12.5 Governance consequences and next AA actions
+
+1. The Zero-DDL feasibility conflict is resolved at the **PO policy-decision level** for the limited additive PE-02 scope. It is not yet proven resolved at the **technical design/evidence level**.
+2. AA must now reconcile B-04/B-05/NC-06 against the approved additive-PostgreSQL path, define the bounded PE-02 schema/transaction contracts, and verify that they preserve the frozen baseline. AA must directly perform PLAN/document work that does not require source inspection.
+3. Do not request another broad Programmer investigation. A targeted Programmer evidence request may be issued only if AA identifies a specific source-backed fact needed to validate compatibility or migration safety, with exact paths/locators and a bounded question.
+4. B-04/B-05/NC-06 may be reconsidered only after the additive schema and persistence contracts are specified and their relevant pre-authorization feasibility predicates are adequately supported. The PO's Option A selection alone does not make those rows PASS.
+5. B-09 native trust/proof compatibility remains a separate Gate B residual under §16.21.11.4; Option A does not affect it.
+6. Gate A remains PASS — PLAN / CONTRACT READINESS ONLY. Gate B remains BLOCKED pending AA resolution of the remaining technical and native-proof predicates. PE-02 Implementation remains NOT AUTHORIZED until Gate B PASS and a separate explicit PO implementation authorization.
+
+**Decision status:** PO DECISION RECORDED — OPTION A APPROVED; LIMITED ADDITIVE-ONLY, NON-BREAKING PE-02 DDL AMENDMENT.
 
 #### 16.21.11.5 Current gate and authorization state
 
