@@ -4336,6 +4336,7 @@ Kemampuan berikut merupakan target pembangunan Album Handling. Keberadaannya tid
 | WP-04 — Membership authority and verifier | Per-Album authority designation, exact capability/purpose, signed Tier-2 carrier, Album Signer lifecycle, federated resolution, embedded proof verification, and production Manifest verifier integration. | §16.5 and §16.16.4A/§16.16.4B; existing Identity subject/key foundations; no new trust root. | Normative semantic contract specified; Album-specific implementation and tests are post-authorization. |
 | WP-05 — Album creation, identity, persistence and publication | Stable Album identity, ordered member association, Forge New and Select Existing flows, collective persistence/reload/recovery, Manifest/evidence generation and publication integration. | §5.4, §16.2, NC-01/NC-06, additive-only PE-02 PostgreSQL model §16.21.13, existing Studio/publication constraints. | Logical identity/revision/order persistence specified; exact identifier and Studio integration compatibility remains a bounded planning dependency. |
 | WP-06 — Viewer completion and Auto-Next | Normalized `VIEWER_COMPLETED` event, per-instance identity/deduplication, release of current member resources/authorization, and fresh JIT authorization for the next member. | §5.2, §16.11, NC-13/AC-32; PO-approved sequential Auto-Next behavior. | Lifecycle contract specified; platform/payload event wiring and acceptance coverage are post-authorization implementation work. |
+| **WP-07 — Native Trust Foundation Remediation (B-09)** | Independent trust-anchor lifecycle/termination; Individual Creator lineage; Registry/Federated issuer provenance and offline proof; authenticated revocation/status with Dual-Horizon and rollback/freshness controls; delegation-revocation evaluation. | §16.21.15.3, §16.21.17; E-06–E-10; NC-04/B-09; TF-AC-01..TF-AC-18. | **PO APPROVED inside PE-02.** Bounded native-foundation workstream, dependency-first. Implementation/tests are post-authorization; dependent Album trust integration in WP-04/WP-05 cannot be accepted until relevant TF-ACs pass. No separate prerequisite project. |
 
 No work package above authorizes source, schema, migration, endpoint, configuration, or runtime changes. Implementation and implementation test execution remain post-authorization.
 
@@ -4369,9 +4370,9 @@ These are architecture/product constraints, not claims that the implementation e
 | Album logical model, ZIP envelope, member order | DECIDED / SPECIFIED | Cross-section traceability and AC/NC consistency only. |
 | Manifest top-level field set, signature envelope, strict parsing, JCS signed set | DECIDED / SPECIFIED | Ensure every schema/path/field reference in earlier sections and AC register matches §16.2/§16.4/§16.16.4B. Do not invent new fields or alternate envelopes. |
 | Tier-1/Tier-2/Tier-3 authority and embedded evidence closure | PO APPROVED / AA CONTRACT SPECIFIED | Ensure no contradiction with earlier evidence-ledger or source-mapping language. Exact native proof object compatibility must be treated as bounded implementation integration evidence; if a proof cannot be serialized/verified under its native semantics, AA must resolve that specific compatibility defect before Gate B PASS. |
-| Existing trust anchors and offline verifier | PRINCIPLE DECIDED | Existing trust-anchor provisioning/verification compatibility must be represented accurately. Embedded keys cannot bootstrap trust. Current freshness remains separate. |
-| Organization/Individual subject and Album capability | PRODUCT SUBJECT CLASSES APPROVED; ALBUM CAPABILITY SPECIFIED | Individual Creator existing lifecycle is partial; reuse/complete required integration in WP-04. Do not claim current end-to-end support. |
-| CRL/revocation key chain | EXISTING EVIDENCE PARTIAL | Preserve NOT VERIFIED elements for key-pair relationship, authority, distribution, and verifier where evidence is insufficient. This is not permission to weaken the Dual-Horizon contract. |
+| Existing trust anchors and offline verifier | PRINCIPLE DECIDED; REMEDIATION ASSIGNED | WP-07.1 owns independently provisioned anchor lifecycle and verifier termination; embedded keys cannot bootstrap trust. Acceptance: TF-AC-01..04. Current freshness remains separate. |
+| Organization/Individual subject and Album capability | PRODUCT SUBJECT CLASSES APPROVED; WORK SPLIT SPECIFIED | WP-07.2 owns native Individual Creator lineage while preserving Organization support (TF-AC-05..07); WP-04/WP-05 own Album-specific capability, carrier and verifier. Do not claim current end-to-end support. |
+| CRL/revocation key chain | EXISTING EVIDENCE PARTIAL; REMEDIATION ASSIGNED | WP-07.4 owns authenticated status publication/verification, issuer authorization, rollback/freshness and Dual-Horizon evaluation (TF-AC-11..14); WP-07.5 owns delegation-revocation integration (TF-AC-15..18). No weakening of approved semantics. |
 | B-04 durable transaction/recovery | PRODUCT MODEL AND AA LOGICAL PERSISTENCE / TRANSACTION CONTRACT SPECIFIED | Resolve exact PostgreSQL schema compatibility and authoritative external License Daemon/payment status/reconciliation interface under §16.21.13. |
 | B-05 child hash storage | BYTE-DOMAIN AND PE-02 PERSISTENCE MODEL SPECIFIED | Bounded producer/storage-reference compatibility review. Wrapper hash cannot be repurposed. |
 | B-07 ZIP numeric capacity | BENCHMARK METHOD DECIDED | Numeric limits require reproducible measurements and capacity rationale; do not invent values. |
@@ -4408,7 +4409,7 @@ Matriks berikut adalah pemetaan aktif dua arah. Setiap AC harus dapat ditelusuri
 | Manifest schema, ZIP Manifest entry and member binding | NC-01 | AA schema/entry completion; B-03 only for ZIP structural requirements; B-01/B-02 are parser/JCS implementation under NC-03 | AC-01, AC-02, AC-28, AC-30, AC-31 | WP-05 creation/persistence. AC-01/02 remain blocked by complete nested schema/version and ZIP Manifest entry name/location. AC-02 structural ZIP tests are distinct from numeric resource-capacity tests in AC-13. |
 | Strict JSON parser and JCS serializer modules | NC-03 | B-01 strict parser; B-02 RFC 8785 serializer | AC-05, AC-06 | Post-authorization implementation modules and their duplicate-key/Unicode and RFC 8785 conformance vectors. These are not NC-01 schema blockers and must not be mapped to NC-01 as their primary contract. |
 | Signature and verifier | NC-02 | B-08 | AC-03 | Signature contract §16.4; engine and cross-language/adversarial vectors post-authorization. |
-| Identity, authority and signer lifecycle | NC-04 | B-09 | AC-07, AC-08 | WP-04 capability/evidence/verifier; WP-05 Manifest integration. No PO decision pending. A1 gaps remain NOT VERIFIED; no new Programmer handoff. |
+| Native trust foundations and Album membership authority | NC-04 | B-09 | AC-07, AC-08 | **WP-07** owns native trust-anchor, Individual Creator lineage, Registry/Federated provenance/offline proof, authenticated revocation/status, and delegation-revocation foundations (TF-AC-01..18). **WP-04** owns Album-specific Membership Authority capability/carrier/verifier; **WP-05** owns Manifest creation/persistence/integration. WP-04/WP-05 trust acceptance depends on relevant WP-07 acceptance criteria. E-06–E-10 remain the evidence baseline; no broad repeat investigation. |
 | Genesis and payload digest | NC-05 | Genesis error-taxonomy residual (A-05 / NC-15 mapping where applicable) | AC-09, AC-10 | §16.12 fixes the audio digest field/path and byte-domain. AC-10's Genesis/packaging error distinction remains blocked on final deterministic error mapping and implementation. |
 | Member integrity and Album persistence | NC-06 | B-05 only for child-hash persistence where applicable; NC-06 persistence/reload feasibility | AC-04, AC-11, AC-12, AC-28, AC-29, AC-31 | WP-02 child integrity; WP-05 Album identity/order/Studio persistence/reload. Preserve PE-01 frozen member behavior. |
 | Child .nx hash persistence | NC-09 | B-05 | AC-16 | WP-02 / PE-02-owned artifact/member persistence model §16.21.13. `member_sha256` is exact child `.nx` byte-domain; `acquired_package_sha256` remains wrapper-domain. |
@@ -4430,7 +4431,7 @@ Matriks berikut adalah pemetaan aktif dua arah. Setiap AC harus dapat ditelusuri
 3. **PO decision status:** CONF-01 membership authenticity/per-Album authority policy, CONF-02 Verify no-aggregate Option B, and Model B/CONF-03 commercial model are decided. B-04 feasibility is technical/storage compatibility, not an unresolved choice of commercial model.
 4. **NC-01:** exact top-level Manifest fields and initial version primitive are specified; ZIP entry is fixed as root `manifest.json`. Native nested proof object compatibility/schema remains bounded by §16.21.4, §16.16.4B, and the A1 NOT VERIFIED ledger.
 5. **NC-02/B-08:** exact outer signed-content field set and Signature-Stripped JCS contract are specified in §16.4. Historical §6.2/audit snapshots that say exact signed-content remains undecided are superseded. Implementation and cross-language tests remain post-authorization.
-6. **NC-04/B-09:** PO authority policy and AA semantic carrier/offline closure contracts are specified. Album-specific implementation is absent at this planning stage. Individual Creator lifecycle and native proof serialization/verifier compatibility are not upgraded beyond A1 evidence. No PO issuer-authority decision remains open.
+6. **NC-04/B-09:** PO authority policy and AA semantic carrier/offline closure contracts are specified. PO-approved native-foundation remediation is assigned to WP-07 inside PE-02 (TF-AC-01..18); Album-specific capability/carrier/Manifest verifier remains WP-04/WP-05. Individual Creator lifecycle and native proof serialization/verifier capabilities are not claimed as currently implemented. B-09 is no longer a separate project-scope decision or standalone pre-authorization project dependency; relevant WP-07 acceptance criteria must pass before dependent Album trust integration is accepted.
 7. **NC-06 versus NC-08:** NC-06 is Album identity/member ordering/Studio persistence/reload; NC-08 is Marketplace commercial checkout/member receipt/idempotency/reconciliation. Their identifiers and receipts are not interchangeable. WP-05 owns Album persistence; WP-01 owns commercial execution receipts.
 8. **NC-07/B-07:** security design and benchmark method are specified; numeric capacity limits are not ratified. Benchmark output is a future acceptance deliverable and does not mean Album implementation already exists.
 9. **NC-13/AC-32:** Stage 8a/8b/8c authorization boundaries are specified; viewer completion integration remains WP-06. No timer or UI-visibility heuristic is permitted.
@@ -5093,48 +5094,43 @@ An Album feature not yet implemented is not, by itself, a Gate-B blocker.
 4. Storage durability, read-back integrity, crash recovery and orphan handling are objectively testable against the implementation candidate. They are mandatory implementation and pre-production acceptance tests; they do not require an Album child producer or PE-02 storage rows to exist before implementation authorization.
 5. **Disposition:** B-05 is CLOSED AS A PRE-AUTHORIZATION DESIGN-READINESS PREDICATE. Implementation and pre-production acceptance criteria remain mandatory and must be traceable in relevant WP/AC. This does not claim storage capability is already implemented or production-proven.
 
-#### 16.21.16.4 B-09 — native foundation gaps require explicit scope treatment
+#### 16.21.16.4 B-09 — native foundation gaps and subsequent PO scope resolution
 
 1. E-06: examined Genesis verifiers perform signature/preimage checks but do not establish termination at an independently provisioned trust anchor.
 2. E-07: Organization lineage is characterized in Go; Individual Creator has no dedicated end-to-end coverage in examined scope, and TS/Studio uses static raw keys without equivalent URN/rotation lineage. Organization behavior cannot prove Individual Creator behavior.
 3. E-08: online caller-pinned Registry/Federation evaluation is evidenced; independent issuer provenance and self-contained offline proof are not.
 4. E-09: the revoked-key set is omitted from the signed preimage; verifier and issuer-key authority/distribution are not established.
 5. E-10: generic delegation chain, scope, validity and depth primitives are characterized, but delegation-revocation evaluation is not found in the examined resolver.
-6. These are native trust foundations on which the approved Album trust model depends. They may be implemented as a bounded PE-02 foundation workstream after authorization only if PO approves the scope, ownership, compatibility and regression obligations.
-7. The contract in §16.21.15.3 defines the target behavior; it does not prove native foundations already satisfy it. No further broad source search is justified: E-06–E-10 already characterize the gaps and evidence boundaries.
-8. Required workstream scope, if included in PE-02:
-   - independently provisioned trust-anchor lifecycle and verifier termination;
-   - complete Individual Creator identity/key lineage and end-to-end verification coverage, preserving Organization support;
-   - authenticated Registry/Federated issuer provenance and offline-verifiable proof;
-   - authenticated revocation/status payload, issuer authorization/distribution, verifier and rollback/freshness controls;
-   - delegation-revocation evaluation integrated with approved Dual-Horizon semantics.
-9. Work must preserve frozen Sprint 16 / PE-01 interfaces and behavior unless a separately approved compatibility change explicitly says otherwise. No source mutation is authorized by this assessment.
-10. **Disposition:** B-09 remains a genuine Gate-B blocker until PO selects the scope/ownership path and PLAN contains bounded work packages, dependencies, acceptance criteria and regression boundaries. No additional Programmer handoff is required to establish this scope decision.
+6. These E-06–E-10 findings remain valid evidence limitations. They do not establish that the capabilities are implemented, and no broader source absence is inferred.
+7. **Superseding PO decision:** the PO approved inclusion of native trust-foundation remediation inside PE-02 as distinct dependency-first WP-07 (§16.21.17). The question whether this should be a separate prerequisite project is CLOSED. Work is bounded by WP-07.1–WP-07.5 and TF-AC-01..TF-AC-18.
+8. WP-07 is planned post-authorization implementation work. It is not a demand that these new/remediated capabilities already exist before PE-02 authorization. Album-specific WP-04/WP-05 trust integration may not be accepted until its applicable WP-07 dependencies and TF-ACs pass.
+9. If implementation discovers that a required native proof cannot be represented/verified while preserving its native signed preimage and approved trust policy, Programmer must STOP and return the exact incompatibility to AA. No substitute proof format, self-rooted anchor, or policy relaxation may be invented.
+10. No additional broad source search or Programmer handoff is authorized by this assessment. No source mutation is authorized before separate PO implementation authorization.
+
+**Current disposition:** B-09 scope/ownership decision **CLOSED**; native foundation remediation **ASSIGNED TO WP-07**; implementation and TF-AC verification **POST-AUTHORIZATION**. B-09 is not a separate Gate-B pre-authorization project blocker. This does not claim native foundations are already implemented or accepted.
 
 #### 16.21.16.5 Consolidated residual disposition
 
-| Residual | Can current AA contract alone close it? | Correct classification | Gate-B disposition |
-|---|---|---|---|
-| B-04 provider outcome/correlation | No | External provider capability / PO risk-path decision | **BLOCKED** |
-| B-05 child artifact/hash/storage | Yes, for design readiness; implementation must pass acceptance tests | Post-authorization implementation and pre-production acceptance | **CLOSED for Gate-B design readiness** |
-| B-09 native trust foundations | No; contracts define target but native foundations are incomplete/unverified | Explicit PO scope/ownership decision, then bounded foundation workstream | **BLOCKED** |
-| E-02 live DB role/version/ownership | Not a source-design blocker | Pre-DDL operational control under Option A | **Deferred to pre-DDL execution gate** |
-| NC-06 Studio boundary | Yes; already evidenced | Album-specific additive implementation | **CLOSED at planning-feasibility level** |
+| Residual | Correct classification | Gate-B disposition |
+|---|---|---|
+| B-04 provider outcome/correlation | External provider capability / PO risk-path decision | **BLOCKED — remaining Gate-B residual** |
+| B-05 child artifact/hash/storage | Post-authorization implementation and pre-production acceptance; design readiness closed | **CLOSED for Gate-B design readiness** |
+| B-09 native trust foundations | PO scope decision resolved; WP-07 bounded post-authorization workstream with TF-AC acceptance before dependent Album trust integration | **SCOPE CLOSED / WP-07 PLANNED — NOT A SEPARATE PRE-AUTHORIZATION PROJECT BLOCKER** |
+| E-02 live DB role/version/ownership | Pre-DDL operational control under Option A | **Deferred to pre-DDL execution gate** |
+| NC-06 Studio boundary | Album-specific additive implementation | **CLOSED at planning-feasibility level** |
 
-#### 16.21.16.6 AA recommendation and PO decision required
+#### 16.21.16.6 AA recommendation and remaining PO decision
 
 **AA recommendation:**
 1. Keep B-04 on the preferred provider-capability path. Do not accept indefinite unresolved operations as the normal business operating model unless PO explicitly accepts that commercial/operational risk. If the selected provider cannot provide stable correlation and authoritative evidence, select a provider/integration contract that can.
 2. Close B-05 at Gate-B design-readiness level. Retain exact-byte read-back, durability, crash recovery and orphan tests as mandatory implementation/pre-production acceptance criteria.
-3. Include B-09 native trust-foundation remediation in PE-02 as a separately identifiable, dependency-first workstream, rather than pretending current native foundations are already compliant or silently excluding Creator subjects. If this scope is not accepted, PE-02 remains blocked on B-09 until the separate foundation project is completed and verified.
-4. Do not issue another general Programmer handoff. After PO scope decision, any technical evidence request must be a single bounded locator/acceptance predicate. For B-04, request provider contract evidence from the provider owner rather than source exploration by Programmer.
+3. **Implemented by PO decision §16.21.17:** B-09 native trust-foundation remediation is included in PE-02 as WP-07. Current native foundations are not claimed compliant; both Creator and Organization remain in scope. The scope decision is closed, while implementation and TF-AC verification are post-authorization and precede dependent Album trust acceptance.
+4. Do not issue another general Programmer handoff. For B-04, obtain provider contract evidence from the provider owner rather than source exploration by Programmer.
 
-**PO decisions required before Gate B can be reconsidered:**
-- Confirm whether B-09 foundation remediation is included in PE-02 as a distinct workstream, or owned by a separate prerequisite project.
-- Confirm whether B-04 must meet the preferred provider capability contract, or whether the constrained manual-reconciliation risk path in §16.21.16.2 is explicitly accepted.
+**Remaining PO decision before Gate B can be reconsidered:**
+- Confirm whether B-04 must meet the preferred provider capability contract, or whether PO explicitly accepts the constrained manual-reconciliation risk path. The B-09 scope/ownership decision is already resolved by §16.21.17.
 
-Until these choices are resolved and the resulting plan is reconciled, Gate A remains PASS — PLAN / CONTRACT READINESS ONLY, Gate B remains BLOCKED, Sprint 16 / PE-01 remain CLOSED / FROZEN, Sprint 17 remains NOT STARTED, and PE-02 Implementation remains NOT AUTHORIZED. No source, SDK, API, runtime, DDL or migration change is authorized.
-
+Gate A remains PASS — PLAN / CONTRACT READINESS ONLY. Gate B remains BLOCKED on B-04 pending the PO decision and provider evidence/risk-path disposition, plus AA final bounded Gate-B review. Sprint 16 / PE-01 remain CLOSED / FROZEN, Sprint 17 remain NOT STARTED, and PE-02 Implementation remains NOT AUTHORIZED.
 
 ### 16.21.17 PO DECISION — B-09 NATIVE TRUST FOUNDATION REMEDIATION INCLUDED IN PE-02
 
@@ -5206,3 +5202,66 @@ The TF-AC identifiers are supplemental acceptance criteria for WP-07. They do no
 #### 16.21.17.6 Supersession of the prior PO question
 
 The first PO question in §16.21.16.6—whether B-09 foundation remediation belongs inside PE-02 or in a separate prerequisite project—is **RESOLVED** by the approval recorded here. The second question concerning B-04 remains open and must be handled separately: whether the selected provider must satisfy the preferred provider capability contract, or whether PO explicitly accepts the constrained manual-reconciliation risk path. This B-09 approval must not be interpreted as answering or waiving the B-04 decision.
+
+
+### 16.21.18 AA — WP-07 global traceability reconciliation and active disposition
+
+**Purpose and authority.** This section records the AA-owned cross-section traceability pass following the PO approval in §16.21.17. It is the active reconciliation overlay for WP-07. Where earlier sections describe B-09 scope as pending PO approval or a standalone Gate-B blocker, this section and §16.21.17 supersede those statements. Historical E-06–E-10 findings remain unchanged; no current implementation capability is presumed.
+
+#### 16.21.18.1 Work-package register and ownership boundaries
+
+| Work package | Owns | Explicitly does not own | Dependencies / sequencing |
+|---|---|---|---|
+| WP-01 | Commercial bundle checkout, durable per-member operation/receipt, provider reconciliation, partial fulfillment and refund/recovery | Album identity/member order; native trust remediation | B-04 provider contract/risk path; additive PE-02 persistence model |
+| WP-02 | Exact child .nx hash, immutable artifact identity, durable storage reference and read-back | ZIP wrapper hash semantics; commercial provider outcome | B-05 design contract; WP-05 member/artifact binding |
+| WP-03 | Four-payload benchmark, adversarial/boundary measurements and capacity acceptance | ZIP structural parser rules and filesystem Safe-Open | B-07 benchmark envelope; deployment configuration |
+| WP-04 | Album-specific Membership Authority, ALBUM_MEMBERSHIP_SIGNING, Tier-2 carrier, Album Signer lifecycle, proof adapters and Manifest verifier integration | Native trust-anchor lifecycle, native Creator lineage, generic issuer/revocation foundations owned by WP-07 | Depends on relevant WP-07 acceptance criteria and WP-05 Manifest integration |
+| WP-05 | Album identity, ordered membership, Studio create/select-existing flows, persistence/reload/recovery, Manifest/evidence assembly and publication | Commercial checkout receipt; native trust foundation implementation | Depends on WP-02 artifact/member mapping and applicable WP-07 trust foundations |
+| WP-06 | Viewer completion event, deduplication, resource/authorization release and next-member JIT | Album Verify sequencing; provider settlement | NC-13 / AC-22/23/24/32 contracts |
+| **WP-07** | Native trust-anchor lifecycle, Individual Creator lineage, Registry/Federated issuer provenance/offline proof, authenticated revocation/status, delegation-revocation | Album-specific signer capability/carrier/Manifest fields and Album creation/publication | Dependency-first sequence WP-07.1 → WP-07.2/.3/.4 → WP-07.5; WP-04/WP-05 consume accepted outputs |
+
+#### 16.21.18.2 NC / blocker / AC / TF-AC crosswalk
+
+| Traceability domain | Primary mapping | Work-package ownership | Acceptance evidence boundary |
+|---|---|---|---|
+| NC-04 native identity/trust foundation | B-09; E-06–E-10 | **WP-07** | TF-AC-01..18; positive/negative, rotation, rollback, freshness, offline and revocation tests; no assertion of current implementation |
+| Album Membership Authority and signer lifecycle | NC-04; B-09; AC-07/AC-08 | **WP-04**, consuming WP-07 | Per-Album authority subject, exact album_id, ALBUM_MEMBERSHIP_SIGNING, Tier-2 carrier, signer binding/lifecycle and fail-closed verifier tests; native proofs preserve original signed preimages |
+| Album Manifest evidence and publication | NC-01/NC-04/NC-06; AC-01/02/07/08/28/29/30/31/33/34 as applicable | **WP-05**, with WP-04 | Closed Manifest schema, embedded Tier-1/Tier-2 proof objects, ordered members, persistence/reload/recovery, publication and per-member trust integration |
+| Native independent trust anchor | B-09 / E-06 | **WP-07.1** | TF-AC-01..04; independent provisioning and chain termination; reject self-rooted/caller-pinned trust |
+| Individual Creator identity/key lineage | B-09 / E-07 | **WP-07.2** | TF-AC-05..07; separate Individual Creator E2E tests; Organization tests remain passing |
+| Registry/Federated issuer provenance and offline proof | B-09 / E-08 | **WP-07.3** | TF-AC-08..10; self-contained offline proof validated against independently provisioned local trust |
+| Authenticated revocation/status and Dual-Horizon | B-09 / E-09 | **WP-07.4** | TF-AC-11..14; signed complete status, issuer authorization, sequence/rollback/freshness, revoked_at / recorded_at, UNKNOWN fail-closed |
+| Delegation-revocation | B-09 / E-10 | **WP-07.5** | TF-AC-15..18; chain, scope, validity, depth and authenticated revocation evaluation |
+| Commercial checkout/provider settlement | NC-08/NC-16; B-04; AC-14/15/27 | **WP-01** | Provider correlation/idempotency and authenticated authoritative outcome evidence; B-04 remains independent of WP-07 |
+| Child artifact integrity | NC-06/NC-09; B-05; AC-16 | **WP-02**, integrated by WP-05 | Exact child-byte hash and durable read-back verification; wrapper hash remains separate |
+
+**Reverse-coverage result:** TF-AC-01 through TF-AC-18 each map to exactly one WP-07 sub-work package and to the corresponding B-09 evidence category E-06 through E-10. Existing AC-01..AC-34 numbering and the 34-AC aggregate are unchanged. AC-07/AC-08 remain Album-level acceptance criteria; they do not replace native foundation TF-AC tests. NC-04 is deliberately split across WP-07 (native foundation) and WP-04/WP-05 (Album-specific authority and integration), avoiding conflation of native trust capability with future Album feature implementation.
+
+#### 16.21.18.3 Dependency and acceptance ordering
+
+1. WP-07.1 establishes the independent anchor lifecycle and verifier termination required by all subsequent WP-07 trust paths.
+2. WP-07.2 and WP-07.3 require WP-07.1 acceptance. WP-07.4 requires authenticated anchor/issuer validation from WP-07.1. WP-07.5 requires WP-07.1 and WP-07.4.
+3. WP-04 may build Album-specific capability/carrier/verifier only against the accepted native proof adapters and trust outputs relevant to the proof types it consumes. WP-05 may assemble/persist/publish Album evidence only when those WP-04/WP-07 interfaces and contracts are accepted.
+4. If a native proof type cannot be embedded and verified while preserving its native signed preimage, issuer/key lineage and trust policy, work stops at that exact incompatibility and returns to AA. No invented proof schema, new trust root, unsigned status, or caller-pinned trust fallback is allowed.
+5. WP-07 tests are post-authorization implementation acceptance. They must pass before dependent Album trust integration is accepted, but their execution is not a precondition requiring WP-07 code to exist before PE-02 implementation authorization.
+
+#### 16.21.18.4 Regression and compatibility boundary
+
+- Sprint 16 and PE-01 remain CLOSED / FROZEN. WP-07 must not mutate frozen schema/tables, APIs, interfaces, persisted records, signatures, or externally observable behavior.
+- Any new persistence is PE-02-owned and additive-only under approved Option A; live role/version/ownership checks remain pre-DDL operational controls.
+- Organization support must remain passing; Individual Creator lineage must be independently established and tested. Neither subject class may stand in for the other.
+- Existing native signature preimages and serialization semantics must be preserved. Outer Album Manifest JCS/Ed25519 signatures do not rewrite inner native proof semantics.
+- No self-rooted or Manifest-selected anchor, caller-pinned issuer trust, unsigned revocation set, caller-supplied freshness label, or implicit NOT_REVOKED result is permitted.
+- CONF-02 Option B remains unchanged: no aggregate Album trust status; verification remains per member.
+- No implementation, DDL, migration, API, endpoint, configuration, runtime, or source mutation is authorized by this reconciliation.
+
+#### 16.21.18.5 AA disposition and Gate-B consequence
+
+1. **WP-07 traceability:** CLOSED at planning level. Work-package ownership, NC/B/AC/TF-AC mapping, dependencies, deliverables, acceptance evidence, and regression boundaries are reconciled in §§16.19.2, 16.20.1, 16.20.2, 16.21.17 and this section.
+2. **B-09 PO scope decision:** CLOSED. Approved ownership is WP-07 inside PE-02, not a separate prerequisite project.
+3. **B-09 native implementation:** NOT YET IMPLEMENTED; mandatory post-authorization WP-07 work. Relevant TF-ACs must pass before dependent Album trust integration is accepted.
+4. **B-04:** remains the only explicit PO risk-path decision in the residuals described by §16.21.16.2. WP-07 does not resolve or weaken B-04.
+5. **Gate A:** PASS — PLAN / CONTRACT READINESS ONLY.
+6. **Gate B:** BLOCKED pending B-04 provider capability/risk-path resolution and the final AA bounded Gate-B review. B-09 is no longer an independent scope/ownership blocker; no claim is made that WP-07 implementation already exists.
+7. Sprint 16 / PE-01 remain CLOSED / FROZEN; Sprint 17 remains NOT STARTED; PE-02 Implementation remains NOT AUTHORIZED.
+
