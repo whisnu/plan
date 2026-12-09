@@ -2,13 +2,13 @@
 ## PROGRAMMER AUDITED CORRECTIVE RECONCILIATION — BASELINE-LOCKED & EVIDENCE-BASED
 ### Canonical Implementation Plan, Source Authority, Traceability & Regression Prevention (Task ID: NEXA-PE02-AUDITED-RECONCILIATION-REV6.3)
 
-> **DISPOSISI AA TERBARU — SETELAH ASSESSMENT CLOSABILITY §16.21.16:**
+> **DISPOSISI AA TERBARU — SETELAH KEPUTUSAN PO B-04 §16.21.19 DAN EVALUASI GATE B §16.21.20:**
 > - **Gate A:** **PASS — PLAN / CONTRACT READINESS ONLY**
-> - **Gate B:** **BLOCKED — B-04 EXTERNAL PROVIDER CAPABILITY REMAINS UNRESOLVED; B-09 SCOPE DECISION APPROVED AND WORKSTREAM INTEGRATION RECORDED IN §16.21.17**
+> - **Gate B:** **BLOCKED — B-04 EXTERNAL PAYMENT/REFUND PROVIDER CONFORMANCE EVIDENCE NOT VERIFIED**
 > - **PE-02 Implementation:** **NOT AUTHORIZED**
 > - **Sprint 16 / PE-01:** **CLOSED / FROZEN**
 > - **Sprint 17:** **NOT STARTED**
-> - **B-04:** **INTERNAL CONTRACT SPECIFIED; EXTERNAL PROVIDER OUTCOME/CORRELATION CAPABILITY UNVERIFIED.** Requires bounded provider capability confirmation or explicit PO-approved operational risk path.
+> - **B-04:** **PO OPTION A APPROVED AS MANDATORY.** Five provider capabilities apply to every automated cross-boundary PE-02 operation; non-conforming integrations fail closed. Internal License Daemon conformance is mandatory WP-01 scope.
 > - **B-05:** **DESIGN-READY FOR PE-02 IMPLEMENTATION.** Exact child hash, immutable artifact reference, read-back verification and recovery acceptance tests are defined; these are implementation/deployment acceptance controls, not a demand for an existing Album feature.
 > - **B-09:** **PO APPROVED — INCLUDED IN PE-02 AS DISTINCT DEPENDENCY-FIRST WORKSTREAM WP-07.** Native foundation gaps remain implementation work, ordered before Album-specific trust integration; Creator and Organization subject classes remain mandatory.
 > - **NC-06:** **CLOSED at planning-feasibility level**
@@ -4330,7 +4330,7 @@ Kemampuan berikut merupakan target pembangunan Album Handling. Keberadaannya tid
 
 | Work package | Required new capability | Normative baseline / dependency | Planning disposition |
 |---|---|---|---|
-| WP-01 — Commercial bundle execution and recovery | Durable per-member execution receipt, immutable correlation/mapping, idempotency, status reconciliation, partial fulfillment, member-level recovery/refund. | §16.8, §16.8.1, approved Model B, immutable Checkout Manifest SSOT, independent member acquisitions, additive-only PE-02 PostgreSQL model §16.21.13. | Logical persistence/transaction/recovery contract specified; exact schema compatibility and external operation-status integration remain bounded dependencies. |
+| WP-01 — Commercial bundle execution and recovery | Durable per-member execution receipt, immutable correlation/mapping, idempotency, status reconciliation, partial fulfillment, member-level recovery/refund; mandatory five-capability provider contract across automated licensing/entitlement and payment/refund; additive/non-breaking License Daemon conformance implementation. | §16.8, §16.8.1, §16.21.19 PO Option A, approved Model B, immutable Checkout Manifest SSOT, independent member acquisitions, additive-only PE-02 PostgreSQL model §16.21.13. | Logical persistence/transaction/recovery contract specified; License Daemon conformance is mandatory post-authorization WP-01 implementation; external provider conformance evidence is required before its automated integration is enabled. |
 | WP-02 — Child member integrity mapping | Persist/retrieve exact child `.nx` `member_sha256` and map it to the correct Album member/acquisition/entitlement without changing wrapper-hash semantics. | §16.2–§16.3, B-05/NC-09, existing `acquired_package_sha256` remains wrapper-domain. | Byte-domain and PE-02-owned persistence contract specified; bounded producer/storage-reference compatibility remains. |
 | WP-03 — ZIP capacity and resource acceptance | Reproducible four-payload-class benchmark, adversarial/boundary tests, measured resource envelope, and deployment-safe bounded limits. | §16.6–§16.7 and §16.14; no universal numeric cap inferred before measurements. | Benchmark protocol specified; measured capacity and production numeric limits remain pending. |
 | WP-04 — Membership authority and verifier | Per-Album authority designation, exact capability/purpose, signed Tier-2 carrier, Album Signer lifecycle, federated resolution, embedded proof verification, and production Manifest verifier integration. | §16.5 and §16.16.4A/§16.16.4B; existing Identity subject/key foundations; no new trust root. | Normative semantic contract specified; Album-specific implementation and tests are post-authorization. |
@@ -5075,16 +5075,15 @@ Gate B evaluates whether implementation can be authorized against a sufficiently
 
 An Album feature not yet implemented is not, by itself, a Gate-B blocker.
 
-#### 16.21.16.2 B-04 — design complete; provider capability remains a genuine external dependency
+#### 16.21.16.2 B-04 — mandatory provider capability contract; PO decision recorded in §16.21.19
 
 1. §16.21.15.1 specifies durable local operation identity, stable provider correlation, authenticated outcome evidence, CONFIRMED_SUCCESS / CONFIRMED_FAILURE / PENDING / UNKNOWN, no blind resend, and no premature refund.
-2. E-03 establishes the Marketplace caller limitation from PSV-02 but explicitly does not establish the server-side License Daemon/provider contract. No server-side endpoint or provider capability may be inferred.
-3. An indefinite unresolved-exception path prevents duplicate side effects but is not equivalent to complete settlement/reconciliation. Nexa cannot reliably reconcile or refund an externally settled operation if the provider cannot identify the exact operation and provide authoritative settlement evidence.
-4. B-04 therefore cannot be closed by PLAN wording alone. It requires one of two paths:
-   - **Preferred provider path:** confirm stable merchant correlation/idempotency, durable operation/receipt reference, authoritative status/receipt retrieval, duplicate semantics and authenticated evidence; or
-   - **Constrained manual-reconciliation path:** PO explicitly accepts that unresolved operations may remain blocked indefinitely until provider-origin evidence is obtained manually. No automatic retry, no assumption of failure, and no refund until the approved refund predicate is objectively proven. This does not waive mandatory refund for a member authoritatively proven permanently unfulfillable.
-5. **Evidence boundary:** no broad Programmer source search is justified. Missing information is a provider/server contract, not a client-side source fact. Any follow-up must be the exact provider API/contract locator or provider-owner confirmation covering the five capabilities above. If unavailable, record NOT AVAILABLE; do not ask Programmer to infer it.
-6. **Disposition:** B-04 remains a genuine Gate-B blocker until provider capability is confirmed or PO explicitly selects the constrained manual-reconciliation risk path. No second Programmer handoff is issued.
+2. E-03 establishes the Marketplace caller limitation from PSV-02 but does not establish the server-side License Daemon/provider contract. No server-side endpoint or provider capability may be inferred.
+3. The PO has selected **Option A as mandatory** (§16.21.19). Every automated cross-boundary PE-02 operation, including entitlement/licensing and automated payment/refund, must satisfy all five capabilities: (i) stable merchant correlation/idempotency; (ii) durable provider operation/receipt reference; (iii) authoritative status/receipt retrieval; (iv) explicit duplicate-operation semantics; and (v) authenticated provider-origin evidence.
+4. A provider that cannot satisfy all five capabilities must not be enabled for automated execution. The integration must fail closed; Nexa must select a conforming provider or mechanism. Manual procedures in §6.8.5 / §6.8.8 remain limited to individually auditable exception cases and are not a substitute operating model. No blind resend, no assumption of failure, and no refund without authoritative proof. Mandatory refund remains applicable when a member is authoritatively proven permanently unfulfillable.
+5. **Internal License Daemon ownership:** implementation of the five-capability contract within the internal License Daemon, including durable correlation/receipt and authoritative reconciliation, is mandatory additive/non-breaking WP-01 scope. It must preserve frozen Sprint 16 / PE-01 behavior and may be implemented only after separate explicit PO implementation authorization.
+6. **Evidence boundary:** E-03 remains a historical limitation, not proof of server-side absence. No broad Programmer source search is justified before authorization. External provider conformance must be established from provider contract/API documentation or provider-owner evidence; License Daemon implementation conformance is proven through bounded WP-01 tests/evidence after authorization.
+7. **Disposition:** the architecture/risk-path decision is CLOSED by PO Option A. The five-capability contract is mandatory and specified. Gate B remains blocked only to the extent that the actual external payment/refund provider selected for automated use has not yet been evidenced as conforming; this is not a reason to reopen Option B or require the internal License Daemon feature to exist before authorization.
 
 #### 16.21.16.3 B-05 — design-ready; capability verification moves to implementation acceptance
 
@@ -5119,18 +5118,16 @@ An Album feature not yet implemented is not, by itself, a Gate-B blocker.
 | E-02 live DB role/version/ownership | Pre-DDL operational control under Option A | **Deferred to pre-DDL execution gate** |
 | NC-06 Studio boundary | Album-specific additive implementation | **CLOSED at planning-feasibility level** |
 
-#### 16.21.16.6 AA recommendation and remaining PO decision
+#### 16.21.16.6 AA recommendation and supersession by PO decision
 
-**AA recommendation:**
-1. Keep B-04 on the preferred provider-capability path. Do not accept indefinite unresolved operations as the normal business operating model unless PO explicitly accepts that commercial/operational risk. If the selected provider cannot provide stable correlation and authoritative evidence, select a provider/integration contract that can.
-2. Close B-05 at Gate-B design-readiness level. Retain exact-byte read-back, durability, crash recovery and orphan tests as mandatory implementation/pre-production acceptance criteria.
-3. **Implemented by PO decision §16.21.17:** B-09 native trust-foundation remediation is included in PE-02 as WP-07. Current native foundations are not claimed compliant; both Creator and Organization remain in scope. The scope decision is closed, while implementation and TF-AC verification are post-authorization and precede dependent Album trust acceptance.
-4. Do not issue another general Programmer handoff. For B-04, obtain provider contract evidence from the provider owner rather than source exploration by Programmer.
+1. B-04 is governed by mandatory provider capability Option A, now approved and recorded in §16.21.19. Option B is not accepted as a standard operating model.
+2. B-05 remains CLOSED at pre-authorization design-readiness level; exact-byte read-back, durability, recovery and orphan tests remain mandatory implementation/pre-production acceptance.
+3. B-09 native trust remediation remains approved WP-07 inside PE-02, dependency-first; it is not a separate pre-authorization project.
+4. No general Programmer handoff is required. External provider conformance evidence must come from the provider contract/provider owner. Internal License Daemon conformance belongs to WP-01 and is tested after implementation authorization.
 
-**Remaining PO decision before Gate B can be reconsidered:**
-- Confirm whether B-04 must meet the preferred provider capability contract, or whether PO explicitly accepts the constrained manual-reconciliation risk path. The B-09 scope/ownership decision is already resolved by §16.21.17.
+The former PO question is superseded and resolved by §16.21.19. The remaining Gate-B question is evidentiary, not a new PO policy choice: whether the external payment/refund provider intended for automated use demonstrably satisfies all five mandatory capabilities.
 
-Gate A remains PASS — PLAN / CONTRACT READINESS ONLY. Gate B remains BLOCKED on B-04 pending the PO decision and provider evidence/risk-path disposition, plus AA final bounded Gate-B review. Sprint 16 / PE-01 remain CLOSED / FROZEN, Sprint 17 remain NOT STARTED, and PE-02 Implementation remains NOT AUTHORIZED.
+Gate A remains PASS — PLAN / CONTRACT READINESS ONLY. Gate B remains BLOCKED pending external provider conformance evidence and AA's final bounded Gate-B review. Sprint 16 / PE-01 remain CLOSED / FROZEN, Sprint 17 remains NOT STARTED, and PE-02 Implementation remains NOT AUTHORIZED.
 
 ### 16.21.17 PO DECISION — B-09 NATIVE TRUST FOUNDATION REMEDIATION INCLUDED IN PE-02
 
@@ -5212,7 +5209,7 @@ The first PO question in §16.21.16.6—whether B-09 foundation remediation belo
 
 | Work package | Owns | Explicitly does not own | Dependencies / sequencing |
 |---|---|---|---|
-| WP-01 | Commercial bundle checkout, durable per-member operation/receipt, provider reconciliation, partial fulfillment and refund/recovery | Album identity/member order; native trust remediation | B-04 provider contract/risk path; additive PE-02 persistence model |
+| WP-01 | Commercial bundle checkout, durable per-member operation/receipt, provider reconciliation, partial fulfillment and refund/recovery; mandatory five-capability adapters for automated entitlement/licensing and payment/refund; additive/non-breaking License Daemon conformance | Album identity/member order; native trust remediation | PO-approved B-04 Option A (§16.21.19); external provider conformance evidence before automated enablement; additive PE-02 persistence model |
 | WP-02 | Exact child .nx hash, immutable artifact identity, durable storage reference and read-back | ZIP wrapper hash semantics; commercial provider outcome | B-05 design contract; WP-05 member/artifact binding |
 | WP-03 | Four-payload benchmark, adversarial/boundary measurements and capacity acceptance | ZIP structural parser rules and filesystem Safe-Open | B-07 benchmark envelope; deployment configuration |
 | WP-04 | Album-specific Membership Authority, ALBUM_MEMBERSHIP_SIGNING, Tier-2 carrier, Album Signer lifecycle, proof adapters and Manifest verifier integration | Native trust-anchor lifecycle, native Creator lineage, generic issuer/revocation foundations owned by WP-07 | Depends on relevant WP-07 acceptance criteria and WP-05 Manifest integration |
@@ -5260,8 +5257,74 @@ The first PO question in §16.21.16.6—whether B-09 foundation remediation belo
 1. **WP-07 traceability:** CLOSED at planning level. Work-package ownership, NC/B/AC/TF-AC mapping, dependencies, deliverables, acceptance evidence, and regression boundaries are reconciled in §§16.19.2, 16.20.1, 16.20.2, 16.21.17 and this section.
 2. **B-09 PO scope decision:** CLOSED. Approved ownership is WP-07 inside PE-02, not a separate prerequisite project.
 3. **B-09 native implementation:** NOT YET IMPLEMENTED; mandatory post-authorization WP-07 work. Relevant TF-ACs must pass before dependent Album trust integration is accepted.
-4. **B-04:** remains the only explicit PO risk-path decision in the residuals described by §16.21.16.2. WP-07 does not resolve or weaken B-04.
+4. **B-04:** PO Option A is mandatory and recorded in §16.21.19; its policy decision is closed. External payment/refund provider conformance evidence remains an enablement prerequisite for that provider's automated integration. Internal License Daemon conformance is mandatory WP-01 implementation, post-authorization.
 5. **Gate A:** PASS — PLAN / CONTRACT READINESS ONLY.
-6. **Gate B:** BLOCKED pending B-04 provider capability/risk-path resolution and the final AA bounded Gate-B review. B-09 is no longer an independent scope/ownership blocker; no claim is made that WP-07 implementation already exists.
+6. **Gate B:** remains BLOCKED pending external provider conformance evidence and AA's final bounded Gate-B review. B-09 is not an independent scope/ownership blocker; no claim is made that WP-07 implementation already exists.
 7. Sprint 16 / PE-01 remain CLOSED / FROZEN; Sprint 17 remains NOT STARTED; PE-02 Implementation remains NOT AUTHORIZED.
+
+
+
+### 16.21.19 PO DECISION — B-04 OPTION A MANDATORY PROVIDER CAPABILITY CONTRACT
+
+**Decision authority.** Product Owner explicitly approves **Option A as the mandatory B-04 requirement**. Option B (constrained manual-reconciliation risk path) is not approved as a standard operating model. This section is normative and supersedes any earlier text that leaves the B-04 PO choice open or presents Option B as an alternative standard path.
+
+#### 16.21.19.1 Scope — all automated cross-boundary PE-02 operations
+
+The five-capability contract applies to every automated external side-effect integration in PE-02, including:
+- entitlement/licensing execution and reconciliation; and
+- automated payment, settlement, refund, and refund-status operations.
+
+Every provider adapter/mechanism used by an enabled automated path MUST demonstrate all five capabilities:
+
+1. **Stable merchant correlation / idempotency:** a stable operation identity is created before dispatch and is carried/reused across retries, callbacks, reconciliation, and status retrieval; duplicate requests cannot silently create a second logical operation.
+2. **Durable provider operation or receipt reference:** the provider supplies a durable reference that identifies the exact external operation/settlement/receipt and can be retained against the PE-02 member operation.
+3. **Authoritative status / receipt retrieval:** Nexa can retrieve authoritative provider-origin status and receipt/settlement evidence for that exact reference, including terminal and nonterminal outcomes.
+4. **Explicit duplicate-operation semantics:** provider behavior for repeated requests with the same identity is documented and testable, including replay, conflict, retention, and result-return semantics.
+5. **Authenticated provider-origin evidence:** status/receipt evidence is authenticated and bound to the provider, operation reference, amount/currency or relevant operation parameters, and outcome so that caller assertions or unsigned callbacks cannot establish success/failure.
+
+#### 16.21.19.2 Fail-closed provider selection and exception boundary
+
+- A provider/mechanism that cannot demonstrate all five capabilities MUST NOT be enabled for automated cross-boundary execution.
+- The integration remains disabled/fail-closed until a conforming provider or mechanism is selected and its contract is evidenced. No fallback to blind resend, inferred failure, inferred success, or premature refund is permitted.
+- §6.8.5 / §6.8.8 manual procedures remain available only for individually auditable exception cases under their existing controls. They are not an alternative normal processing model and do not waive the five-capability requirement for automated integration.
+- If the external provider cannot meet the contract, Nexa must select a provider or integration mechanism that can. The PO has not accepted indefinite unresolved operations as a normal commercial operating model.
+- Mandatory refund and exception resolution remain in force when a member is authoritatively proven permanently unfulfillable; the contract does not create a refund waiver.
+
+#### 16.21.19.3 Internal License Daemon — mandatory WP-01 implementation
+
+The internal License Daemon is not treated as an external provider whose missing capability must already exist before PE-02 authorization. Its conformance is a mandatory deliverable within **WP-01**, implemented additively and non-breakingly after separate explicit PO implementation authorization.
+
+WP-01 MUST deliver:
+- stable provider-facing operation/correlation identity and idempotent request handling for each member-level licensing/entitlement operation;
+- durable operation and receipt/reference persistence;
+- authoritative status/receipt retrieval for the exact operation;
+- explicit duplicate-operation and retention semantics;
+- authenticated provider-origin result evidence;
+- mapping of provider outcomes into CONFIRMED_SUCCESS, CONFIRMED_FAILURE, PENDING, and UNKNOWN without converting timeout/absence/contradiction into failure or success;
+- no blind redispatch; unresolved outcomes remain UNKNOWN until authoritative evidence resolves them.
+
+**Regression boundary:** implementation must be additive/non-breaking and must not modify frozen Sprint 16 / PE-01 tables, schema, interfaces, APIs, records, or observable behavior. Any new persistence must follow approved additive-only Option A and the applicable pre-DDL controls. No WP-01 implementation, DDL, endpoint, configuration, or runtime change is authorized by this PO decision itself.
+
+#### 16.21.19.4 Evidence, acceptance, and Gate-B interpretation
+
+- External provider conformance is evidenced by the exact provider contract/API documentation and/or provider-owner confirmation covering all five capabilities, with the relevant semantics and authenticated evidence mechanism identified. A generic claim of “supports idempotency” is insufficient.
+- Internal License Daemon conformance is evidenced by bounded WP-01 implementation tests and artifacts after authorization; E-03 remains a historical caller-side limitation and must not be misrepresented as proof that the server-side capability is absent.
+- The five-capability provider contract is now **DESIGN-CLOSED / PO-APPROVED**. The actual external payment/refund provider's conformance remains **NOT VERIFIED** until the provider evidence is supplied.
+- A non-conforming provider cannot be activated automatically. This fail-closed design is specified; however, Gate B remains **BLOCKED** while the external provider intended for automated payment/refund use has neither been shown conforming nor replaced by a provider with evidenced conformance.
+- This does not make internal License Daemon implementation a pre-authorization requirement: it is planned WP-01 work, like other new PE-02 capabilities, and is subject to post-authorization acceptance.
+- No second broad Programmer source investigation is authorized. Provider evidence is to be obtained from the provider owner/contract source, not inferred from client-side source.
+
+**PO decision status:** B-04 Option A **APPROVED — MANDATORY**; Option B **NOT APPROVED**; internal License Daemon conformance **ASSIGNED TO WP-01**; external payment/refund provider conformance **NOT VERIFIED**; automated use of a non-conforming provider **PROHIBITED / FAIL-CLOSED**.
+
+### 16.21.20 AA — final bounded Gate-B evaluation after PO B-04 decision
+
+1. **Gate A:** PASS — PLAN / CONTRACT READINESS ONLY. This decision does not reopen or downgrade Gate A.
+2. **B-04 design and PO decision:** CLOSED. The five-capability provider contract is mandatory across automated PE-02 entitlement/licensing and payment/refund integrations. Option B is rejected as a standard operating model. Internal License Daemon conformance is assigned to WP-01 as additive/non-breaking post-authorization implementation.
+3. **B-04 external provider evidence:** NOT VERIFIED. The current canonical evidence set does not establish that the external payment/refund provider intended for automated use satisfies all five capabilities. The provider has not been evidenced as conforming in the reviewed artifacts. This is a bounded provider-owner/contract evidence gap, not a reason for another general Programmer source investigation.
+4. **B-05:** CLOSED at pre-authorization design-readiness level; exact child-byte hashing, immutable artifact reference, read-back, durability, recovery and orphan acceptance remain mandatory implementation/pre-production controls.
+5. **B-09:** PO scope decision CLOSED; WP-07 is included in PE-02. Native trust foundations remain post-authorization WP-07 work, with all relevant TF-ACs mandatory before dependent Album trust integration is accepted.
+6. **Other planned Album capabilities:** absence of Album-specific code, tables, Studio flows, Player/Verify integration, or WP-07 implementation is not a pre-authorization defect; these are planned post-authorization work packages. Approved additive-only persistence and frozen-baseline boundaries remain unchanged.
+7. **Gate-B result: BLOCKED.** The only presently identified substantive blocker is the missing external payment/refund provider conformance evidence required by B-04. The fail-closed rule is specified, but evidence that the selected automated provider meets the mandatory contract is absent. AA will not declare Gate B PASS based solely on the PO policy decision or plan wording.
+8. **Required next evidence:** obtain from the payment/refund provider owner the exact provider contract/API documentation or signed/authoritative capability confirmation covering each of the five capabilities in §16.21.19.1. If the currently intended provider cannot meet them, select a conforming provider/mechanism and provide its evidence. No source-code search or broad Programmer handoff is required for this item.
+9. **Governance remains:** Sprint 16 / PE-01 **CLOSED / FROZEN**; Sprint 17 **NOT STARTED**; PE-02 Implementation **NOT AUTHORIZED**. Implementation authorization requires a later Gate-B PASS and a separate explicit PO authorization.
 
